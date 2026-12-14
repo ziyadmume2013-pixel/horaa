@@ -49,7 +49,6 @@
   <script src="https://unpkg.com/lucide@latest"></script>
 
   <style>
-    /* Subtle custom utilities for modal transitions, glassmorphism, and card depth */
     .modal-backdrop {
       backdrop-filter: blur(6px);
     }
@@ -79,7 +78,6 @@
         radial-gradient(at 92% 18%, rgba(249, 115, 22, 0.10) 0px, transparent 48%),
         radial-gradient(at 78% 88%, rgba(15, 118, 110, 0.07) 0px, transparent 45%);
     }
-    /* Prevent dragging/saving protected non-downloadable images */
     .no-download-media {
       user-select: none;
       -webkit-user-select: none;
@@ -96,21 +94,13 @@
         <!-- Custom HORAA Inline SVG Logo -->
         <a href="#home" class="flex items-center gap-2 group focus:outline-none" aria-label="HORAA Home">
           <svg class="h-12 w-auto" viewBox="0 0 260 66" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="HORAA Integrated Development & Humanitarian Organization Logo">
-            <!-- H -->
             <path d="M8 8H16.5V21.5H29.5V8H38V42H29.5V28.5H16.5V42H8V8Z" fill="#0038A8"/>
-            <!-- O (Blue Circle with Orange Uplifted Human Figure) -->
             <circle cx="64" cy="25" r="16" stroke="#0038A8" stroke-width="5.5" fill="#FFFFFF"/>
-            <!-- Uplifted Human Head -->
             <circle cx="64" cy="17.5" r="3.2" fill="#F97316"/>
-            <!-- Uplifted Human Body & Arms -->
             <path d="M55.5 20.5C58.5 23 61.2 24.5 64 24.5C66.8 24.5 69.5 23 72.5 20.5C71.5 24 69 27.5 66.8 29.5L69.5 36.5L64 32.5L58.5 36.5L61.2 29.5C59 27.5 56.5 24 55.5 20.5Z" fill="#F97316"/>
-            <!-- R -->
             <path d="M90 8H105.5C113.2 8 118 12.2 118 18.8C118 23.6 115.2 27.2 110.8 28.6L119 42H109.5L102.4 29.8H98.5V42H90V8ZM98.5 14.8V23.2H104.8C107.8 23.2 109.5 21.5 109.5 19C109.5 16.4 107.8 14.8 104.8 14.8H98.5Z" fill="#0038A8"/>
-            <!-- A -->
             <path d="M135.5 8H144.8L157.5 42H148.4L145.9 34.8H134.1L131.6 42H122.8L135.5 8ZM143.6 28.2L140 17.5L136.4 28.2H143.6Z" fill="#0038A8"/>
-            <!-- A -->
             <path d="M172.5 8H181.8L194.5 42H185.4L182.9 34.8H171.1L168.6 42H159.8L172.5 8ZM180.6 28.2L177 17.5L173.4 28.2H180.6Z" fill="#0038A8"/>
-            <!-- Subtitle stacked neatly underneath -->
             <text x="8" y="54" fill="#0038A8" font-family="Inter, sans-serif" font-size="9.5" font-weight="700" letter-spacing="0.2">Integrated Development &amp;</text>
             <text x="8" y="64" fill="#0A2E73" font-family="Inter, sans-serif" font-size="9.5" font-weight="700" letter-spacing="0.2">Humanitarian Organization</text>
           </svg>
@@ -128,7 +118,7 @@
 
         <!-- Desktop Right Controls: CTA -->
         <div class="hidden lg:flex items-center gap-3">
-          <a href="#contact" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-brand-orange hover:bg-brand-orangeHover text-white text-sm font-semibold shadow-sm transition">
+          <a href="#contact" onclick="preselectInquiry('Partnership')" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-brand-orange hover:bg-brand-orangeHover text-white text-sm font-semibold shadow-sm transition">
             <span>Partner With Us</span>
             <i data-lucide="arrow-right" class="w-4 h-4"></i>
           </a>
@@ -152,14 +142,8 @@
         <a href="#contact" class="mobile-nav-link px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50 hover:text-brand-blue">Contact</a>
       </div>
 
-      <!-- Mobile Language Switcher & CTA -->
-      <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-3">
-        <div class="inline-flex items-center rounded-lg border border-slate-200 bg-slate-50 p-0.5 text-xs font-semibold">
-          <button type="button" onclick="setLanguage('en')" class="px-2.5 py-1.5 rounded-md text-slate-700 hover:text-brand-blue">EN</button>
-          <button type="button" onclick="setLanguage('om')" class="px-2.5 py-1.5 rounded-md text-slate-700 hover:text-brand-blue">OM</button>
-      <!-- Mobile CTA -->
       <div class="pt-3 border-t border-slate-100">
-        <a href="#contact" class="mobile-nav-link w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-brand-orange hover:bg-brand-orangeHover text-white text-sm font-semibold shadow-sm transition">
+        <a href="#contact" onclick="preselectInquiry('Partnership')" class="mobile-nav-link w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-brand-orange hover:bg-brand-orangeHover text-white text-sm font-semibold shadow-sm transition">
           <span>Partner With Us</span>
           <i data-lucide="arrow-right" class="w-4 h-4"></i>
         </a>
@@ -170,7 +154,6 @@
   <main>
     <!-- ==================== 2. HERO SECTION ==================== -->
     <section id="home" class="relative overflow-hidden bg-gradient-to-br from-white via-blue-50/40 to-slate-100 hero-mesh pt-12 pb-16 lg:pt-20 lg:pb-24">
-      <!-- Subtle decorative background circles -->
       <div class="pointer-events-none absolute -top-24 -right-24 w-96 h-96 rounded-full bg-brand-blue/10 blur-3xl"></div>
       <div class="pointer-events-none absolute -bottom-24 -left-24 w-80 h-80 rounded-full bg-brand-orange/15 blur-3xl"></div>
 
@@ -180,43 +163,42 @@
           <div class="lg:col-span-7 space-y-6">
             <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/90 border border-blue-200/80 shadow-sm text-brand-navy text-xs font-bold">
               <span class="w-2 h-2 rounded-full bg-brand-orange animate-pulse"></span>
-              <span data-i18n="heroBadge">Ethiopian National NGO • Integrated Development &amp; Humanitarian Action</span>
+              <span>Ethiopian National NGO • Integrated Development &amp; Humanitarian Action</span>
             </div>
 
-            <h1 data-i18n="heroTitle" class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-brand-navy tracking-tight leading-[1.12]">
+            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-brand-navy tracking-tight leading-[1.12]">
               Building Resilient Communities. <span class="text-brand-blue">Creating Sustainable Futures.</span>
             </h1>
 
-            <p data-i18n="heroSubtitle" class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl">
+            <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl">
               <strong>HORAA Integrated Development and Humanitarian Organization (HIDHO)</strong> is a legally registered Ethiopian national civil society organization. We deliver integrated humanitarian response and long-term sustainable development across Ethiopia—putting dignity, local leadership, and accountability first.
             </p>
 
             <!-- Primary & Secondary CTAs -->
             <div class="flex flex-wrap items-center gap-3 pt-2">
               <a href="#pillars" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-brand-blue hover:bg-brand-navy text-white text-sm sm:text-base font-semibold shadow-lg shadow-blue-900/15 transition">
-                <span data-i18n="heroCtaPillars">Explore Our 5 Pillars</span>
+                <span>Explore Our 5 Pillars</span>
                 <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
               </a>
               <a href="#contact" onclick="preselectInquiry('Partnership')" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-brand-orange hover:bg-brand-orangeHover text-white text-sm sm:text-base font-semibold shadow-lg shadow-orange-500/20 transition">
-                <span data-i18n="heroCtaPartner">Partner With Us</span>
+                <span>Partner With Us</span>
                 <i data-lucide="handshake" class="w-4 h-4"></i>
               </a>
             </div>
 
             <!-- Core Values Mini Strip -->
             <div class="pt-4 flex flex-wrap items-center gap-2.5 text-xs font-bold text-brand-navy/90">
-              <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/80 border border-slate-200/80 shadow-xs"><i data-lucide="handshake" class="w-3.5 h-3.5 text-brand-blue"></i> Integrity</span>
-              <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/80 border border-slate-200/80 shadow-xs"><i data-lucide="heart" class="w-3.5 h-3.5 text-brand-orange"></i> Compassion</span>
-              <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/80 border border-slate-200/80 shadow-xs"><i data-lucide="users" class="w-3.5 h-3.5 text-pillar-p1"></i> Empowerment</span>
-              <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/80 border border-slate-200/80 shadow-xs"><i data-lucide="clipboard-check" class="w-3.5 h-3.5 text-pillar-p4"></i> Accountability</span>
-              <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/80 border border-slate-200/80 shadow-xs"><i data-lucide="target" class="w-3.5 h-3.5 text-pillar-p5"></i> Impact</span>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/80 border border-slate-200/80 shadow-sm"><i data-lucide="handshake" class="w-3.5 h-3.5 text-brand-blue"></i> Integrity</span>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/80 border border-slate-200/80 shadow-sm"><i data-lucide="heart" class="w-3.5 h-3.5 text-brand-orange"></i> Compassion</span>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/80 border border-slate-200/80 shadow-sm"><i data-lucide="users" class="w-3.5 h-3.5 text-pillar-p1"></i> Empowerment</span>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/80 border border-slate-200/80 shadow-sm"><i data-lucide="clipboard-check" class="w-3.5 h-3.5 text-pillar-p4"></i> Accountability</span>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/80 border border-slate-200/80 shadow-sm"><i data-lucide="target" class="w-3.5 h-3.5 text-pillar-p5"></i> Impact</span>
             </div>
           </div>
 
           <!-- Right Column: Institutional Mandate & Readiness Card -->
           <div class="lg:col-span-5">
             <div class="bg-white/95 backdrop-blur-md rounded-3xl overflow-hidden border border-slate-200/90 shadow-2xl shadow-blue-950/10">
-              <!-- 5-Pillar Brand Color Spectrum Bar -->
               <div class="grid grid-cols-5 h-2">
                 <div class="bg-pillar-p1"></div>
                 <div class="bg-pillar-p2"></div>
@@ -275,7 +257,6 @@
     <!-- ==================== 3. FIVE INTEGRATED STRATEGIC PILLARS ==================== -->
     <section id="pillars" class="py-16 lg:py-24 bg-white border-t border-slate-200">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <!-- Section Banner -->
         <div class="bg-brand-navy text-white rounded-2xl px-6 py-5 sm:px-8 sm:py-6 mb-10 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-md">
           <div>
             <span class="text-xs font-bold uppercase tracking-widest text-brand-orange">Our Programmatic Framework</span>
@@ -288,17 +269,14 @@
           </p>
         </div>
 
-        <!-- 5 Strategic Pillar Cards Grid (Populated via JS) -->
-        <div id="pillars-grid" class="grid sm:grid-cols-2 lg:grid-cols-5 gap-4">
-          <!-- Dynamically rendered by renderPillars() -->
-        </div>
+        <!-- 5 Strategic Pillar Cards Grid -->
+        <div id="pillars-grid" class="grid sm:grid-cols-2 lg:grid-cols-5 gap-4"></div>
       </div>
     </section>
 
-    <!-- ==================== 4. WHO WE ARE (PAD ETHIOPIA-INSPIRED TABBED SECTION) ==================== -->
+    <!-- ==================== 4. WHO WE ARE (TABBED SECTION) ==================== -->
     <section id="who" class="py-16 lg:py-24 bg-slate-50 border-y border-slate-200">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <!-- Section Header -->
         <div class="max-w-3xl mb-10">
           <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-100 text-brand-orange text-xs font-bold uppercase tracking-widest">
             Who We Are
@@ -308,7 +286,7 @@
           </h2>
         </div>
 
-        <!-- Interactive Horizontal Tab Bar (Our Team is exclusively nested inside Governance) -->
+        <!-- Interactive Horizontal Tab Bar -->
         <div class="mb-8 overflow-x-auto pb-1">
           <div class="inline-flex items-center gap-2 p-1.5 rounded-2xl bg-white border border-slate-200 shadow-sm min-w-max" role="tablist" aria-label="Who We Are Sections">
             <button
@@ -362,10 +340,9 @@
           </div>
         </div>
 
-        <!-- ==================== TAB 1: OUR STORY ==================== -->
+        <!-- TAB 1: OUR STORY -->
         <div id="who-panel-story" role="tabpanel" aria-labelledby="who-tab-story" class="who-panel space-y-8">
           <div class="grid lg:grid-cols-12 gap-8 items-start">
-            <!-- Left: Founding Milestone Card -->
             <div class="lg:col-span-5">
               <div class="bg-brand-navy text-white rounded-2xl p-6 sm:p-8 shadow-lg border border-blue-900 relative overflow-hidden">
                 <div class="absolute -top-10 -right-10 w-36 h-36 rounded-full bg-brand-orange/20"></div>
@@ -397,7 +374,6 @@
               </div>
             </div>
 
-            <!-- Right: Forward-Looking Background Copy -->
             <div class="lg:col-span-7 space-y-5">
               <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-4">
                 <h3 class="text-xl font-bold text-brand-navy">Built for Modern Humanitarian Action &amp; Sustainable Development</h3>
@@ -409,7 +385,6 @@
                 </p>
               </div>
 
-              <!-- 4 Founding Principles Mini-Cards -->
               <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
                 <div class="bg-white rounded-xl p-4 border border-slate-200 shadow-sm">
                   <div class="w-8 h-8 rounded-lg bg-blue-50 text-brand-blue flex items-center justify-center mb-2">
@@ -444,7 +419,7 @@
           </div>
         </div>
 
-        <!-- ==================== TAB 2: VISION & MISSION ==================== -->
+        <!-- TAB 2: VISION & MISSION -->
         <div id="who-panel-vision" role="tabpanel" aria-labelledby="who-tab-vision" class="who-panel hidden space-y-6">
           <div class="grid md:grid-cols-2 gap-6">
             <div class="bg-white rounded-2xl p-7 sm:p-8 border border-slate-200 shadow-sm flex flex-col justify-between">
@@ -483,9 +458,8 @@
           </div>
         </div>
 
-        <!-- ==================== TAB 3: GOVERNANCE (CONTAINS OUR TEAM FILE) ==================== -->
+        <!-- TAB 3: GOVERNANCE (CONTAINS OUR TEAM FILE) -->
         <div id="who-panel-governance" role="tabpanel" aria-labelledby="who-tab-governance" class="who-panel hidden space-y-6">
-          <!-- Governance Overview Banner -->
           <div class="bg-white rounded-2xl p-6 sm:p-8 border-l-4 border-brand-blue shadow-sm">
             <span class="text-xs font-bold uppercase tracking-widest text-brand-orange">Institutional Governance</span>
             <h3 class="text-xl sm:text-2xl font-extrabold text-brand-navy mt-1 mb-3">Governance &amp; Management Structure</h3>
@@ -494,9 +468,8 @@
             </p>
           </div>
 
-          <!-- Two-Column Structured Cards: GOVERNANCE & LEADERSHIP -->
           <div class="grid lg:grid-cols-2 gap-6">
-            <!-- Card 1: GOVERNANCE | Board of Directors -->
+            <!-- Board of Directors -->
             <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm flex flex-col justify-between space-y-5">
               <div class="space-y-3">
                 <div class="flex items-center justify-between">
@@ -521,7 +494,7 @@
               </div>
             </div>
 
-            <!-- Card 2: LEADERSHIP | Executive Leadership -->
+            <!-- Executive Leadership -->
             <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm flex flex-col justify-between space-y-5">
               <div class="space-y-3">
                 <div class="flex items-center justify-between">
@@ -546,7 +519,7 @@
             </div>
           </div>
 
-          <!-- Our Team File Trigger Box (Photos stay hidden until this file is clicked) -->
+          <!-- Our Team File Trigger Box -->
           <div class="bg-gradient-to-r from-brand-navy to-brand-blue text-white rounded-2xl p-6 sm:p-7 flex flex-col lg:flex-row lg:items-center justify-between gap-6 shadow-lg">
             <div class="space-y-1.5">
               <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-brand-orange">
@@ -573,9 +546,8 @@
             </div>
           </div>
 
-          <!-- ==================== NESTED OUR TEAM VIEWER (HIDDEN UNTIL CLICKED) ==================== -->
+          <!-- NESTED OUR TEAM VIEWER (HIDDEN UNTIL CLICKED) -->
           <div id="governance-team-viewer" class="hidden space-y-8 pt-2">
-            <!-- Team Header & Filter Controls -->
             <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-4">
               <div>
                 <span class="text-xs font-bold uppercase tracking-widest text-brand-orange">Our Team File • Opened</span>
@@ -609,9 +581,7 @@
                 </div>
                 <p class="text-xs text-slate-500">Strategic oversight, financial stewardship &amp; institutional accountability</p>
               </div>
-              <div id="team-board-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-5">
-                <!-- Populated dynamically ONLY when Our Team File is clicked -->
-              </div>
+              <div id="team-board-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-5"></div>
             </div>
 
             <!-- Executive Leadership & Staff Group -->
@@ -628,14 +598,12 @@
                 </div>
                 <p class="text-xs text-slate-500">Day-to-day program delivery, financial controls, internal audit &amp; administration</p>
               </div>
-              <div id="team-exec-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-5">
-                <!-- Populated dynamically ONLY when Our Team File is clicked -->
-              </div>
+              <div id="team-exec-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-5"></div>
             </div>
           </div>
         </div>
 
-        <!-- ==================== TAB 4: CORE VALUES ==================== -->
+        <!-- TAB 4: CORE VALUES -->
         <div id="who-panel-values" role="tabpanel" aria-labelledby="who-tab-values" class="who-panel hidden">
           <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-4">
             <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-3">
@@ -710,19 +678,15 @@
             </p>
           </div>
 
-          <!-- Filter Tabs -->
           <div class="flex flex-wrap gap-2" role="tablist" aria-label="Document Categories">
             <button type="button" onclick="filterDocs('all')" class="doc-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-brand-blue text-white transition" data-filter="all">All</button>
-            <button type="button" onclick="filterDocs('governance')" class="doc-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition" data-filter="governance">Governance & Legal</button>
-            <button type="button" onclick="filterDocs('safeguarding')" class="doc-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition" data-filter="safeguarding">Safeguarding & PSEA</button>
+            <button type="button" onclick="filterDocs('governance')" class="doc-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition" data-filter="governance">Governance &amp; Legal</button>
+            <button type="button" onclick="filterDocs('safeguarding')" class="doc-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition" data-filter="safeguarding">Safeguarding &amp; PSEA</button>
             <button type="button" onclick="filterDocs('strategy')" class="doc-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition" data-filter="strategy">Strategic Plans</button>
           </div>
         </div>
 
-        <!-- Document Cards Grid -->
-        <div id="docs-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          <!-- Populated dynamically via JS -->
-        </div>
+        <div id="docs-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
       </div>
     </section>
 
@@ -737,23 +701,21 @@
           </p>
         </div>
 
-        <!-- Tab Navigation -->
         <div class="flex flex-wrap justify-center gap-2 sm:gap-3 mb-8">
           <button type="button" onclick="switchInvolvedTab('partnerships')" id="tab-btn-partnerships" class="involved-tab-btn px-5 py-3 rounded-xl text-sm font-semibold bg-brand-blue text-white shadow-sm transition flex items-center gap-2">
             <i data-lucide="handshake" class="w-4 h-4"></i>
-            <span>Institutional Partnerships & Donors</span>
+            <span>Institutional Partnerships &amp; Donors</span>
           </button>
           <button type="button" onclick="switchInvolvedTab('careers')" id="tab-btn-careers" class="involved-tab-btn px-5 py-3 rounded-xl text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-brand-blue transition flex items-center gap-2">
             <i data-lucide="briefcase" class="w-4 h-4"></i>
-            <span>Careers & Consultancy</span>
+            <span>Careers &amp; Consultancy</span>
           </button>
           <button type="button" onclick="switchInvolvedTab('tenders')" id="tab-btn-tenders" class="involved-tab-btn px-5 py-3 rounded-xl text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-brand-blue transition flex items-center gap-2">
             <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
-            <span>Procurement & Bid Notices</span>
+            <span>Procurement &amp; Bid Notices</span>
           </button>
         </div>
 
-        <!-- Tab Panels -->
         <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8">
           <!-- Tab 1: Institutional Partnerships -->
           <div id="tab-panel-partnerships" class="involved-panel grid md:grid-cols-12 gap-8 items-center">
@@ -764,9 +726,9 @@
                 HORAA (HIDHO) brings deep local presence across Ethiopia, full legal compliance, and a multi-sectoral team ready for rapid humanitarian deployment and long-term resilience programming.
               </p>
               <ul class="space-y-2 text-sm text-slate-700">
-                <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600"></i> Localization-aligned sub-granting & consortium leadership</li>
-                <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600"></i> Transparent financial controls & M&E reporting standards</li>
-                <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600"></i> Zero-tolerance Safeguarding & PSEA compliance</li>
+                <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600"></i> Localization-aligned sub-granting &amp; consortium leadership</li>
+                <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600"></i> Transparent financial controls &amp; M&amp;E reporting standards</li>
+                <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600"></i> Zero-tolerance Safeguarding &amp; PSEA compliance</li>
               </ul>
             </div>
             <div class="md:col-span-5 bg-slate-50 rounded-2xl p-6 border border-slate-200 space-y-4">
@@ -783,7 +745,7 @@
           <div id="tab-panel-careers" class="involved-panel hidden space-y-6">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-4">
               <div>
-                <h3 class="text-xl font-bold text-brand-navy">Careers, Rosters & Technical Consultancies</h3>
+                <h3 class="text-xl font-bold text-brand-navy">Careers, Rosters &amp; Technical Consultancies</h3>
                 <p class="text-sm text-slate-600 mt-1">HORAA is an equal-opportunity employer committed to GESI and safeguarding.</p>
               </div>
               <a href="#contact" onclick="preselectInquiry('General Inquiry')" class="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-blue hover:underline">
@@ -814,7 +776,7 @@
           <div id="tab-panel-tenders" class="involved-panel hidden space-y-6">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-4">
               <div>
-                <h3 class="text-xl font-bold text-brand-navy">Procurement & Bid Notices (Tenders)</h3>
+                <h3 class="text-xl font-bold text-brand-navy">Procurement &amp; Bid Notices (Tenders)</h3>
                 <p class="text-sm text-slate-600 mt-1">All procurement adheres to transparent Ethiopian CSO and international donor guidelines.</p>
               </div>
               <a href="#contact" onclick="preselectInquiry('Procurement')" class="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-blue hover:underline">
@@ -899,11 +861,11 @@
               </div>
             </div>
 
-            <!-- Highlighted Confidential Feedback & Safeguarding (AAP) Channel -->
+            <!-- Confidential Feedback & Safeguarding (AAP) Channel -->
             <div class="rounded-2xl p-6 bg-teal-50 border-2 border-teal-200 space-y-3">
               <div class="flex items-center gap-2.5 text-pillar-p5">
                 <i data-lucide="lock" class="w-5 h-5"></i>
-                <h3 class="font-bold text-base">Confidential Feedback & Safeguarding (AAP) Channel</h3>
+                <h3 class="font-bold text-base">Confidential Feedback &amp; Safeguarding (AAP) Channel</h3>
               </div>
               <p class="text-sm text-slate-700 leading-relaxed">
                 HORAA maintains a strict zero-tolerance policy toward sexual exploitation, abuse, harassment (PSEA), and fraud. Community members, partners, and staff can report concerns confidentially using the form on the right by selecting <strong>"Safeguarding / Feedback"</strong> or emailing <a href="mailto:info.horaaidho@proton.me" class="font-semibold text-pillar-p5 underline">info.horaaidho@proton.me</a>.
@@ -917,7 +879,6 @@
               <h3 class="text-xl font-bold text-brand-navy mb-1">Send an Inquiry</h3>
               <p class="text-sm text-slate-600 mb-6">Select your inquiry type and our team will respond promptly.</p>
 
-              <!-- Confirmation Message (Hidden by default) -->
               <div id="form-success" class="hidden rounded-2xl bg-emerald-50 border border-emerald-200 p-6 text-center space-y-3">
                 <div class="w-12 h-12 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto">
                   <i data-lucide="check" class="w-6 h-6"></i>
@@ -929,7 +890,6 @@
                 </button>
               </div>
 
-              <!-- Form -->
               <form id="contact-form" class="space-y-4">
                 <div class="grid sm:grid-cols-2 gap-4">
                   <div>
@@ -978,7 +938,6 @@
   <!-- ==================== 8. BRANDED FOOTER ==================== -->
   <footer class="bg-brand-navy text-white pt-14 pb-8 border-t border-blue-900">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <!-- Top Slogan Strip -->
       <div class="pb-10 mb-10 border-b border-white/15 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
         <div class="flex items-center gap-3">
           <div class="w-11 h-11 rounded-full border-2 border-white/30 flex items-center justify-center text-brand-orange">
@@ -994,7 +953,6 @@
           </div>
         </div>
 
-        <!-- White Variant HORAA SVG Logo -->
         <svg class="h-11 w-auto" viewBox="0 0 260 66" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="HORAA Footer Logo">
           <path d="M8 8H16.5V21.5H29.5V8H38V42H29.5V28.5H16.5V42H8V8Z" fill="#FFFFFF"/>
           <circle cx="64" cy="25" r="16" stroke="#FFFFFF" stroke-width="5.5" fill="none"/>
@@ -1008,7 +966,6 @@
         </svg>
       </div>
 
-      <!-- Footer Columns -->
       <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 pb-10">
         <div class="space-y-3">
           <h4 class="text-sm font-bold uppercase tracking-wider text-brand-orange">Legal Credentials</h4>
@@ -1026,16 +983,16 @@
             <li><a href="#home" class="hover:text-white transition">Home</a></li>
             <li><a href="#who" class="hover:text-white transition">Who We Are &amp; Governance</a></li>
             <li><a href="#pillars" class="hover:text-white transition">Five Strategic Pillars</a></li>
-            <li><a href="#transparency" class="hover:text-white transition">Donor Hub & Transparency</a></li>
-            <li><a href="#get-involved" class="hover:text-white transition">Partnerships, Careers & Tenders</a></li>
+            <li><a href="#transparency" class="hover:text-white transition">Donor Hub &amp; Transparency</a></li>
+            <li><a href="#get-involved" class="hover:text-white transition">Partnerships, Careers &amp; Tenders</a></li>
           </ul>
         </div>
 
         <div class="space-y-3">
           <h4 class="text-sm font-bold uppercase tracking-wider text-brand-orange">Core Values</h4>
           <ul class="space-y-2 text-sm text-blue-100">
-            <li>Integrity & Transparency</li>
-            <li>Compassion & Dignity</li>
+            <li>Integrity &amp; Transparency</li>
+            <li>Compassion &amp; Dignity</li>
             <li>Community Empowerment</li>
             <li>Accountability to Affected People</li>
             <li>Measurable Impact</li>
@@ -1085,7 +1042,6 @@
       <div class="p-6 space-y-5">
         <p id="modal-pillar-desc" class="text-sm sm:text-base text-slate-700 leading-relaxed"></p>
 
-        <!-- Optional Focus Sub-Tracks (e.g., Pillar 03 SRHR & MNCH) -->
         <div id="modal-pillar-subtracks-wrapper" class="hidden space-y-2.5">
           <h4 class="text-xs font-bold uppercase tracking-wider text-brand-blue">Core Focus Sub-Tracks</h4>
           <div id="modal-pillar-subtracks" class="grid sm:grid-cols-2 gap-3"></div>
@@ -1118,7 +1074,7 @@
     </div>
   </div>
 
-  <!-- ==================== VIEW-ONLY ACSO CERTIFICATE LIGHTBOX (NON-DOWNLOADABLE) ==================== -->
+  <!-- ==================== VIEW-ONLY ACSO CERTIFICATE LIGHTBOX ==================== -->
   <div id="doc-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/70 modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="doc-modal-title" oncontextmenu="return false;">
     <div class="bg-white rounded-2xl max-w-xl w-full shadow-2xl border border-slate-200 overflow-hidden no-download-media">
       <div class="bg-brand-navy text-white px-6 py-4 flex items-center justify-between">
@@ -1139,15 +1095,11 @@
           </span>
         </div>
 
-        <!-- Protected Non-Downloadable Certificate Visual -->
         <div class="relative rounded-xl border-2 border-brand-navy/20 bg-gradient-to-br from-blue-50 via-white to-amber-50/40 p-5 overflow-hidden select-none" oncontextmenu="return false;" draggable="false">
-          <!-- Transparent overlay to block right-click / drag-save -->
           <div class="absolute inset-0 z-10 bg-transparent" oncontextmenu="return false;"></div>
-          <!-- Diagonal Watermark -->
           <div class="pointer-events-none absolute inset-0 flex items-center justify-center opacity-[0.07] -rotate-12">
             <span class="text-3xl sm:text-4xl font-extrabold tracking-widest text-brand-navy uppercase">VIEW ONLY • ACSO 8259</span>
           </div>
-          <!-- Certificate Graphic Content -->
           <div class="relative z-0 border border-dashed border-brand-blue/40 rounded-lg p-4 text-center space-y-3 bg-white/75">
             <div class="w-12 h-12 rounded-full bg-brand-blue text-white flex items-center justify-center mx-auto shadow-sm">
               <i data-lucide="award" class="w-6 h-6"></i>
@@ -1217,6 +1169,12 @@
 
   <!-- ==================== JAVASCRIPT INTERACTIVITY ==================== -->
   <script>
+    function refreshIcons() {
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+    }
+
     // ---------- 1. STRATEGIC PILLARS DATA ----------
     const pillarsData = [
       {
@@ -1308,7 +1266,6 @@
       }
     ];
 
-    // Render 5 Pillar Cards
     function renderPillars() {
       const grid = document.getElementById('pillars-grid');
       if (!grid) return;
@@ -1323,7 +1280,6 @@
           onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openPillarModal(${idx});}"
         >
           <div>
-            <!-- Top Badge & Icon -->
             <div class="flex items-center justify-between mb-4">
               <span class="px-2.5 py-1 rounded-lg text-white text-xs font-extrabold shadow-sm" style="background-color: ${p.color};">
                 ${p.num}
@@ -1333,25 +1289,21 @@
               </div>
             </div>
 
-            <!-- Title -->
             <h3 class="text-base font-extrabold leading-snug mb-3" style="color: ${p.color};">
               ${p.title}
             </h3>
 
-            <!-- Divider -->
             <div class="h-0.5 w-12 rounded-full mb-3 opacity-60" style="background-color: ${p.color};"></div>
 
-            <!-- Exact Description -->
             <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
               ${p.desc}
             </p>
 
             ${p.subTracks ? `
-              <!-- Highlighted Focus Sub-Tracks -->
               <div class="mt-3 pt-3 border-t border-slate-900/10 space-y-1.5">
                 <p class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Key Focus Sub-Tracks</p>
                 ${p.subTracks.map(st => `
-                  <div class="flex items-start gap-1.5 text-[11px] font-semibold leading-snug px-2.5 py-1.5 rounded-lg bg-white/90 border border-blue-200/80 shadow-xs" style="color: ${p.color};">
+                  <div class="flex items-start gap-1.5 text-[11px] font-semibold leading-snug px-2.5 py-1.5 rounded-lg bg-white/90 border border-blue-200/80 shadow-sm" style="color: ${p.color};">
                     <i data-lucide="check-circle-2" class="w-3.5 h-3.5 shrink-0 mt-0.5"></i>
                     <span>${st.title}</span>
                   </div>
@@ -1366,17 +1318,17 @@
           </div>
         </article>
       `).join('');
+      refreshIcons();
     }
 
-    // Pillar Modal Functions
     function openPillarModal(index) {
       const p = pillarsData[index];
+      if (!p) return;
       document.getElementById('modal-pillar-header').style.backgroundColor = p.color;
       document.getElementById('modal-pillar-num').textContent = `Strategic Pillar ${p.num}`;
       document.getElementById('modal-pillar-title').textContent = p.title;
       document.getElementById('modal-pillar-desc').textContent = p.desc;
 
-      // Render highlighted sub-tracks if present (e.g., Pillar 03 SRHR & MNCH)
       const subWrapper = document.getElementById('modal-pillar-subtracks-wrapper');
       const subContainer = document.getElementById('modal-pillar-subtracks');
       if (p.subTracks && p.subTracks.length > 0) {
@@ -1400,11 +1352,12 @@
 
       document.getElementById('pillar-modal').classList.remove('hidden');
       document.body.style.overflow = 'hidden';
-      lucide.createIcons();
+      refreshIcons();
     }
 
     function closePillarModal() {
-      document.getElementById('pillar-modal').classList.add('hidden');
+      const modal = document.getElementById('pillar-modal');
+      if (modal) modal.classList.add('hidden');
       document.body.style.overflow = '';
     }
 
@@ -1456,7 +1409,6 @@
                   <span class="text-xs text-slate-500 font-medium">${d.year}</span>
                 </div>
 
-                <!-- Non-Downloadable ACSO Registration Picture Preview -->
                 <div
                   onclick="openDocModal()"
                   oncontextmenu="return false;"
@@ -1467,7 +1419,6 @@
                   onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openDocModal();}"
                   class="no-download-media relative mb-4 rounded-xl border border-brand-blue/30 bg-gradient-to-br from-blue-50 via-white to-amber-50/50 p-3.5 cursor-pointer overflow-hidden group"
                 >
-                  <!-- Transparent protective shield -->
                   <div class="absolute inset-0 z-10 bg-transparent" oncontextmenu="return false;"></div>
                   <div class="relative z-0 border border-dashed border-brand-blue/40 rounded-lg p-3 text-center bg-white/85 space-y-1.5">
                     <div class="w-8 h-8 rounded-full bg-brand-blue text-white flex items-center justify-center mx-auto">
@@ -1521,7 +1472,7 @@
           </div>
         `;
       }).join('');
-      lucide.createIcons();
+      refreshIcons();
     }
 
     function filterDocs(category) {
@@ -1535,17 +1486,19 @@
     }
 
     function openDocModal() {
-      document.getElementById('doc-modal').classList.remove('hidden');
+      const modal = document.getElementById('doc-modal');
+      if (modal) modal.classList.remove('hidden');
       document.body.style.overflow = 'hidden';
-      lucide.createIcons();
+      refreshIcons();
     }
 
     function closeDocModal() {
-      document.getElementById('doc-modal').classList.add('hidden');
+      const modal = document.getElementById('doc-modal');
+      if (modal) modal.classList.add('hidden');
       document.body.style.overflow = '';
     }
 
-    // ---------- 2B. WHO WE ARE TABS & GOVERNANCE -> OUR TEAM FILE ----------
+    // ---------- 3. WHO WE ARE TABS & GOVERNANCE -> OUR TEAM FILE ----------
     const teamBoardData = [
       {
         id: 'ziyad',
@@ -1673,10 +1626,8 @@
           aria-label="View profile for ${member.name}, ${member.role}"
           class="team-card cursor-pointer group bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden flex flex-col"
         >
-          <!-- Brand Top Accent -->
           <div class="h-1.5 w-full bg-gradient-to-r ${topBarClass}"></div>
 
-          <!-- Portrait Photo Frame (Only rendered when Our Team File under Governance is clicked) -->
           <div class="relative aspect-[4/4.3] w-full bg-slate-100 overflow-hidden no-download-media flex items-center justify-center" oncontextmenu="return false;">
             <img
               id="team-img-${member.id}"
@@ -1688,7 +1639,6 @@
               onerror="handleTeamImgError(this, '${member.altPhoto}', '${fallbackId}')"
               class="team-photo w-full h-full object-cover object-top"
             />
-            <!-- Clean Branded Fallback if image file is unavailable in standalone preview -->
             <div id="${fallbackId}" class="hidden w-full h-full flex flex-col items-center justify-center bg-gradient-to-b from-slate-50 to-slate-100 p-4">
               <div class="w-16 h-16 rounded-2xl bg-gradient-to-br ${avatarBgClass} ring-4 flex items-center justify-center text-lg font-extrabold tracking-wide shadow-sm">
                 ${initials}
@@ -1699,7 +1649,6 @@
             </div>
           </div>
 
-          <!-- Name & Position Details -->
           <div class="p-4 text-center flex-1 flex flex-col justify-between bg-white">
             <div>
               <h5 class="text-sm sm:text-base font-extrabold text-brand-navy leading-snug group-hover:text-brand-blue transition">
@@ -1741,7 +1690,7 @@
         viewer.classList.remove('hidden');
         btn.setAttribute('aria-expanded', 'true');
         label.textContent = 'Close Our Team File';
-        lucide.createIcons();
+        refreshIcons();
         viewer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       } else {
         viewer.classList.add('hidden');
@@ -1778,7 +1727,6 @@
       document.getElementById('team-modal-role').textContent = member.role;
       document.getElementById('team-modal-initials').textContent = getInitials(member.name);
 
-      // Reset image and fallback state
       delete img.dataset.triedAlt;
       img.classList.remove('hidden');
       fallback.classList.add('hidden');
@@ -1790,7 +1738,7 @@
 
       modal.classList.remove('hidden');
       document.body.style.overflow = 'hidden';
-      lucide.createIcons();
+      refreshIcons();
     }
 
     function closeTeamModal() {
@@ -1818,7 +1766,6 @@
       const activePanel = document.getElementById(`who-panel-${tabId}`);
       if (activePanel) activePanel.classList.remove('hidden');
 
-      // Always keep Our Team File closed until explicitly clicked inside Governance
       if (tabId !== 'governance') {
         closeGovernanceTeamFile();
       }
@@ -1832,21 +1779,107 @@
         activeBtn.setAttribute('aria-selected', 'true');
         activeBtn.className = 'who-tab-btn px-4 py-2.5 rounded-xl text-sm font-semibold bg-brand-blue text-white shadow-sm transition flex items-center gap-2';
       }
-      lucide.createIcons();
+      refreshIcons();
     }
 
-    // ---------- 3. GET INVOLVED TABS ----------
+    // ---------- 4. GET INVOLVED TABS ----------
     function switchInvolvedTab(tabId) {
       document.querySelectorAll('.involved-panel').forEach(p => p.classList.add('hidden'));
-      document.getElementById(`tab-panel-${tabId}`).classList.remove('hidden');
+      const panel = document.getElementById(`tab-panel-${tabId}`);
+      if (panel) panel.classList.remove('hidden');
 
       document.querySelectorAll('.involved-tab-btn').forEach(btn => {
         btn.className = 'involved-tab-btn px-5 py-3 rounded-xl text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-brand-blue transition flex items-center gap-2';
       });
       const activeBtn = document.getElementById(`tab-btn-${tabId}`);
-      activeBtn.className = 'involved-tab-btn px-5 py-3 rounded-xl text-sm font-semibold bg-brand-blue text-white shadow-sm transition flex items-center gap-2';
+      if (activeBtn) {
+        activeBtn.className = 'involved-tab-btn px-5 py-3 rounded-xl text-sm font-semibold bg-brand-blue text-white shadow-sm transition flex items-center gap-2';
+      }
+      refreshIcons();
     }
 
-    // ---------- 4. CONTACT FORM & MOBILE MENU ----------
+    // ---------- 5. CONTACT FORM & MOBILE MENU ----------
     function preselectInquiry(type) {
-// ... existing code ... -->
+      const select = document.getElementById('contact-type');
+      if (select) {
+        select.value = type;
+      }
+    }
+
+    function resetContactForm() {
+      const form = document.getElementById('contact-form');
+      const success = document.getElementById('form-success');
+      if (form) {
+        form.reset();
+        form.classList.remove('hidden');
+      }
+      if (success) success.classList.add('hidden');
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+      renderPillars();
+      renderDocs('all');
+      refreshIcons();
+
+      // Mobile menu toggle
+      const menuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      if (menuBtn && mobileMenu) {
+        menuBtn.addEventListener('click', function() {
+          const isHidden = mobileMenu.classList.toggle('hidden');
+          menuBtn.setAttribute('aria-expanded', String(!isHidden));
+        });
+
+        mobileMenu.querySelectorAll('.mobile-nav-link').forEach(link => {
+          link.addEventListener('click', function() {
+            mobileMenu.classList.add('hidden');
+            menuBtn.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+      // Contact form submission
+      const contactForm = document.getElementById('contact-form');
+      if (contactForm) {
+        contactForm.addEventListener('submit', function(e) {
+          e.preventDefault();
+          const name = document.getElementById('contact-name').value.trim();
+          const type = document.getElementById('contact-type').value;
+          const successBox = document.getElementById('form-success');
+          const details = document.getElementById('form-success-details');
+
+          if (details) {
+            details.textContent = `Thank you, ${name}. Your ${type} message has been recorded for HORAA (HIDHO) at info.horaaidho@proton.me. Our team will respond shortly.`;
+          }
+          contactForm.classList.add('hidden');
+          if (successBox) successBox.classList.remove('hidden');
+          refreshIcons();
+        });
+      }
+
+      // Close modals on backdrop click
+      ['pillar-modal', 'doc-modal', 'team-modal'].forEach(id => {
+        const modal = document.getElementById(id);
+        if (modal) {
+          modal.addEventListener('click', function(e) {
+            if (e.target === modal) {
+              if (id === 'pillar-modal') closePillarModal();
+              if (id === 'doc-modal') closeDocModal();
+              if (id === 'team-modal') closeTeamModal();
+            }
+          });
+        }
+      });
+
+      // Close modals on Escape key
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') {
+          closePillarModal();
+          closeDocModal();
+          closeTeamModal();
+        }
+      });
+    });
+  </script>
+</body>
+</html>
