@@ -1,104 +1,177 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HORAA Integrated Development & Humanitarian Organization (HIDHO)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>HORAA Integrated Development &amp; Humanitarian Organization (HIDHO)</title>
   <meta name="description" content="HORAA Integrated Development and Humanitarian Organization (HIDHO) is an Ethiopian national civil society organization. Building Resilient Communities. Creating Sustainable Futures." />
+  <link rel="canonical" href="https://horaaidho.dpdns.org/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="HORAA (HIDHO)" />
+  <meta property="og:title" content="HORAA Integrated Development &amp; Humanitarian Organization (HIDHO)" />
+  <meta property="og:description" content="HORAA Integrated Development and Humanitarian Organization (HIDHO) is an Ethiopian national civil society organization. Building Resilient Communities. Creating Sustainable Futures." />
+  <meta property="og:url" content="https://horaaidho.dpdns.org/" />
+  <meta name="theme-color" content="#0A2E73" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='43 4 42 42'%3E%3Ccircle cx='64' cy='25' r='17' stroke='%230038A8' stroke-width='6' fill='%23fff'/%3E%3Ccircle cx='64' cy='17.5' r='3.2' fill='%23F97316'/%3E%3Cpath d='M55.5 20.5C58.5 23 61.2 24.5 64 24.5C66.8 24.5 69.5 23 72.5 20.5C71.5 24 69 27.5 66.8 29.5L69.5 36.5L64 32.5L58.5 36.5L61.2 29.5C59 27.5 56.5 24 55.5 20.5Z' fill='%23F97316'/%3E%3C/svg%3E" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "NGO",
+    "name": "HORAA (HIDHO)",
+    "legalName": "HORAA Integrated Development and Humanitarian Organization",
+    "url": "https://horaaidho.dpdns.org/",
+    "email": "info.horaaidho@proton.me",
+    "telephone": ["+251915809002", "+251910258512"],
+    "foundingDate": "2026-11-30",
+    "address": { "@type": "PostalAddress", "addressLocality": "Adama", "addressRegion": "Oromia", "addressCountry": "ET" }
+  }
+  </script>
 
-  <!-- Google Fonts: Inter -->
+  <!-- Set the theme before first paint so dark mode does not flash -->
+  <script>
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem('horaa-theme'); } catch (e) {}
+      var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.classList.toggle('dark', dark);
+      document.documentElement.classList.add('js');
+    })();
+  </script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
 
-  <!-- Tailwind CSS via CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
+    window.tailwind = window.tailwind || {};
     tailwind.config = {
+      darkMode: 'class',
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            display: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif']
           },
           colors: {
-            brand: {
-              blue: '#0038A8',
-              navy: '#0A2E73',
-              orange: '#F97316',
-              orangeHover: '#EA580C',
-            },
-            pillar: {
-              p1: '#4D8B31',
-              p1Bg: '#F2F8EE',
-              p2: '#E68A1E',
-              p2Bg: '#FEF6EC',
-              p3: '#0D47A1',
-              p3Bg: '#EFF5FC',
-              p4: '#6A4C93',
-              p4Bg: '#F5F2FA',
-              p5: '#0F766E',
-              p5Bg: '#EEF8F7',
-            }
+            /* Fixed brand colors, taken from the HORAA logo */
+            brand: '#0038A8', navy: '#0A2E73', flame: '#F97316',
+            /* Surface colors that switch with the theme (see CSS variables below) */
+            paper: 'rgb(var(--paper) / <alpha-value>)',
+            card: 'rgb(var(--card) / <alpha-value>)',
+            tint: 'rgb(var(--tint) / <alpha-value>)',
+            ink: 'rgb(var(--ink) / <alpha-value>)',
+            muted: 'rgb(var(--muted) / <alpha-value>)',
+            line: 'rgb(var(--line) / <alpha-value>)',
+            accent: 'rgb(var(--accent) / <alpha-value>)',
+            warm: 'rgb(var(--warm) / <alpha-value>)',
+            danger: 'rgb(var(--danger) / <alpha-value>)'
           }
         }
       }
     };
   </script>
-
-  <!-- Lucide Icons via CDN -->
   <script src="https://unpkg.com/lucide@latest"></script>
 
   <style>
-    .modal-backdrop {
-      backdrop-filter: blur(6px);
+    :root {
+      --paper: 251 252 254;  --card: 255 255 255;  --tint: 237 242 251;
+      --ink: 13 27 62;       --muted: 74 88 117;   --line: 213 222 238;
+      --accent: 0 56 168;    --warm: 184 69 8;     --danger: 185 28 28;
+      color-scheme: light;
     }
-    .pillar-card {
-      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+    .dark {
+      --paper: 9 16 36;      --card: 18 29 57;     --tint: 14 24 50;
+      --ink: 236 241 252;    --muted: 172 186 214; --line: 44 60 98;
+      --accent: 143 180 255; --warm: 253 161 94;   --danger: 252 165 165;
+      color-scheme: dark;
     }
-    .pillar-card:hover {
-      transform: translateY(-6px);
-      box-shadow: 0 20px 30px -12px rgba(10, 46, 115, 0.14);
+    [hidden] { display: none !important; }
+    html { scroll-behavior: smooth; }
+    body { background: rgb(var(--paper)); color: rgb(var(--ink)); overflow-x: clip; }
+    section[id], [data-anchor] { scroll-margin-top: 5rem; }
+    [data-anchor] { scroll-margin-top: 7rem; }
+    h1, h2, h3, h4 { font-family: "Plus Jakarta Sans", system-ui, sans-serif; text-wrap: balance; }
+    :focus-visible { outline: 3px solid #F97316; outline-offset: 3px; border-radius: 8px; }
+    .glass { background: rgb(var(--paper) / .86); backdrop-filter: blur(16px) saturate(1.5); -webkit-backdrop-filter: blur(16px) saturate(1.5); }
+    .hero { background: linear-gradient(#06194A, #0A2E73 45%, #1B4FB0 78%); }
+    .protect { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+
+    /* Reading progress along the top edge (browsers that support it) */
+    .progress { display: none; }
+    @supports (animation-timeline: scroll()) {
+      .progress { display: block; position: fixed; inset: 0 0 auto; height: 3px; z-index: 40; background: #F97316; transform-origin: 0 0; animation: grow linear both; animation-timeline: scroll(root); }
+      @keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
     }
-    .team-card {
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+
+    /* Spring ripples: the one motif repeated through the page */
+    .ring { transform-box: fill-box; transform-origin: center; animation: ring 6s cubic-bezier(.2,.6,.4,1) infinite; opacity: 0; }
+    .ring:nth-of-type(2) { animation-delay: 2s; } .ring:nth-of-type(3) { animation-delay: 4s; }
+    @keyframes ring { 0% { transform: scale(.06); opacity: .9; } 100% { transform: scale(1); opacity: 0; } }
+    .ripple-bg { background-image: repeating-radial-gradient(circle at 100% 0, transparent 0 46px, rgb(255 255 255 / .07) 46px 48px); }
+
+    /* Certificate card leans toward the pointer */
+    .cert { transition: transform .35s ease; transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); }
+
+    /* Pillar explorer: accordion on phones, list and panel side by side on desktop */
+    .p-btn { display: flex; align-items: center; gap: 1rem; width: 100%; text-align: left; padding: 1rem; border-radius: 1.25rem; border: 1px solid rgb(var(--line)); background: rgb(var(--card)); margin-top: .75rem; transition: background-color .25s, color .25s, border-color .25s; }
+    .p-btn:hover { border-color: var(--pc); }
+    .p-btn .ico { flex: none; width: 3rem; height: 3rem; display: grid; place-items: center; border-radius: 1rem; background: var(--pc); color: #fff; transition: background-color .25s, color .25s; }
+    .p-btn[aria-expanded="true"] { background: var(--pc); border-color: var(--pc); color: #fff; }
+    .p-btn[aria-expanded="true"] .ico { background: #fff; color: var(--pc); }
+    .p-panel { margin-top: .75rem; border-radius: 1.75rem; overflow: hidden; border: 1px solid rgb(var(--line)); background: rgb(var(--card)); }
+    .p-head { background-color: var(--pc); color: #fff; }
+    @media (min-width: 1024px) {
+      #pillar-explorer { display: grid; grid-template-columns: 5fr 7fr; grid-template-rows: repeat(5, auto) 1fr; column-gap: 2rem; row-gap: .75rem; }
+      .p-btn { grid-column: 1; margin: 0; padding: 1.15rem; }
+      .p-panel { grid-column: 2; grid-row: 1 / -1; margin: 0; }
     }
-    .team-card:hover {
-      transform: translateY(-6px);
-      box-shadow: 0 22px 34px -14px rgba(0, 56, 168, 0.18);
-    }
-    .team-card:hover .team-photo {
-      transform: scale(1.05);
-    }
-    .team-photo {
-      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .hero-mesh {
-      background-image:
-        radial-gradient(at 8% 12%, rgba(0, 56, 168, 0.08) 0px, transparent 50%),
-        radial-gradient(at 92% 18%, rgba(249, 115, 22, 0.10) 0px, transparent 48%),
-        radial-gradient(at 78% 88%, rgba(15, 118, 110, 0.07) 0px, transparent 45%);
-    }
-    .no-download-media {
-      user-select: none;
-      -webkit-user-select: none;
-      -webkit-touch-callout: none;
-    }
-    @media print {
-      #doc-modal {
-        display: none !important;
-      }
+
+    .js .reveal { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s ease; }
+    .js .reveal.in { opacity: 1; transform: none; }
+
+    .person { display: block; width: 100%; text-align: left; border-radius: 1.5rem; overflow: hidden; background: rgb(var(--card)); border: 1px solid rgb(var(--line)); transition: transform .25s, border-color .25s; }
+    .person:hover { transform: translateY(-4px); border-color: rgb(var(--accent)); }
+
+    dialog { color: inherit; max-width: none; max-height: none; }
+    dialog::backdrop { background: rgb(8 20 30 / .62); }
+    dialog#modal[open] { animation: pop .22s ease; }
+    dialog#drawer { margin: 0 0 0 auto; height: 100dvh; }
+    dialog#drawer[open] { animation: slide .26s ease; }
+    @keyframes pop { from { opacity: 0; transform: translateY(10px); } }
+    @keyframes slide { from { transform: translateX(100%); } }
+    body.locked { overflow: hidden; }
+
+    .field { width: 100%; border: 1px solid rgb(var(--muted) / .6); background: rgb(var(--card)); color: rgb(var(--ink)); border-radius: 10px; padding: .7rem .9rem; font-size: 1rem; }
+    .field::placeholder { color: rgb(var(--muted)); opacity: .85; }
+    .field[aria-invalid="true"] { border-color: rgb(var(--danger)); box-shadow: 0 0 0 1px rgb(var(--danger)); }
+    .field.ok { border-color: rgb(var(--accent)); }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .js .reveal { opacity: 1; transform: none; }
+      .progress { display: none; }
+      .ring { opacity: .5; } .ring:nth-of-type(2) { transform: scale(.66); } .ring:nth-of-type(3) { transform: scale(.33); }
     }
   </style>
 </head>
-<body class="font-sans text-slate-800 bg-slate-50 antialiased selection:bg-brand-blue selection:text-white">
 
-  <!-- ==================== 1. STICKY NAVIGATION BAR ==================== -->
-  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-20">
-        <!-- Custom HORAA Inline SVG Logo -->
-        <a href="#home" class="flex items-center gap-2 group focus:outline-none" aria-label="HORAA Home">
-          <svg class="h-12 w-auto" viewBox="0 0 260 66" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="HORAA Integrated Development & Humanitarian Organization Logo">
+<body class="font-sans antialiased bg-paper text-ink">
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-card focus:text-ink focus:px-4 focus:py-2 focus:rounded-lg">Skip to main content</a>
+  <div class="progress" aria-hidden="true"></div>
+
+  <!-- ============ 1. UTILITY STRIP AND NAVIGATION ============ -->
+  <div class="bg-navy text-white relative z-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-h-[2.75rem] flex items-center justify-between gap-3 text-xs sm:text-sm">
+      <p class="flex items-center gap-2 font-medium py-2"><i data-lucide="badge-check" class="w-4 h-4 shrink-0 text-flame"></i><span>Registered Civil Society Organization | Ethiopia</span></p>
+    </div>
+  </div>
+
+  <header class="glass sticky top-0 z-30 border-b border-line">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+      <a href="#home" class="shrink-0" aria-label="HORAA home">
+        <span class="dark:hidden block"><svg class="h-12 w-auto" viewBox="0 0 260 66" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="HORAA Integrated Development & Humanitarian Organization Logo">
             <path d="M8 8H16.5V21.5H29.5V8H38V42H29.5V28.5H16.5V42H8V8Z" fill="#0038A8"/>
             <circle cx="64" cy="25" r="16" stroke="#0038A8" stroke-width="5.5" fill="#FFFFFF"/>
             <circle cx="64" cy="17.5" r="3.2" fill="#F97316"/>
@@ -108,786 +181,8 @@
             <path d="M172.5 8H181.8L194.5 42H185.4L182.9 34.8H171.1L168.6 42H159.8L172.5 8ZM180.6 28.2L177 17.5L173.4 28.2H180.6Z" fill="#0038A8"/>
             <text x="8" y="54" fill="#0038A8" font-family="Inter, sans-serif" font-size="9.5" font-weight="700" letter-spacing="0.2">Integrated Development &amp;</text>
             <text x="8" y="64" fill="#0A2E73" font-family="Inter, sans-serif" font-size="9.5" font-weight="700" letter-spacing="0.2">Humanitarian Organization</text>
-          </svg>
-        </a>
-
-        <!-- Desktop Navigation Links -->
-        <nav class="hidden lg:flex items-center gap-6" aria-label="Main Navigation">
-          <a href="#home" class="text-sm font-medium text-slate-700 hover:text-brand-blue transition">Home</a>
-          <a href="#who" class="text-sm font-medium text-slate-700 hover:text-brand-blue transition">Who We Are</a>
-          <a href="#pillars" class="text-sm font-medium text-slate-700 hover:text-brand-blue transition">Strategic Pillars</a>
-          <a href="#transparency" class="text-sm font-medium text-slate-700 hover:text-brand-blue transition">Transparency</a>
-          <a href="#get-involved" class="text-sm font-medium text-slate-700 hover:text-brand-blue transition">Get Involved</a>
-          <a href="#contact" class="text-sm font-medium text-slate-700 hover:text-brand-blue transition">Contact</a>
-        </nav>
-
-        <!-- Desktop Right Controls: CTA -->
-        <div class="hidden lg:flex items-center gap-3">
-          <a href="#contact" onclick="preselectInquiry('Partnership')" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-brand-orange hover:bg-brand-orangeHover text-white text-sm font-semibold shadow-sm transition">
-            <span>Partner With Us</span>
-            <i data-lucide="arrow-right" class="w-4 h-4"></i>
-          </a>
-        </div>
-
-        <!-- Mobile Menu Button -->
-        <button id="mobile-menu-btn" type="button" class="lg:hidden p-2.5 rounded-xl text-slate-700 hover:bg-slate-100 focus:outline-none" aria-label="Toggle Menu" aria-expanded="false">
-          <i data-lucide="menu" class="w-6 h-6"></i>
-        </button>
-      </div>
-    </div>
-
-    <!-- Mobile Dropdown Menu -->
-    <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-200 px-4 pt-3 pb-5 space-y-3 shadow-lg">
-      <div class="flex flex-col space-y-1">
-        <a href="#home" class="mobile-nav-link px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50 hover:text-brand-blue">Home</a>
-        <a href="#who" class="mobile-nav-link px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50 hover:text-brand-blue">Who We Are</a>
-        <a href="#pillars" class="mobile-nav-link px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50 hover:text-brand-blue">Strategic Pillars</a>
-        <a href="#transparency" class="mobile-nav-link px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50 hover:text-brand-blue">Transparency</a>
-        <a href="#get-involved" class="mobile-nav-link px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50 hover:text-brand-blue">Get Involved</a>
-        <a href="#contact" class="mobile-nav-link px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50 hover:text-brand-blue">Contact</a>
-      </div>
-
-      <div class="pt-3 border-t border-slate-100">
-        <a href="#contact" onclick="preselectInquiry('Partnership')" class="mobile-nav-link w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-brand-orange hover:bg-brand-orangeHover text-white text-sm font-semibold shadow-sm transition">
-          <span>Partner With Us</span>
-          <i data-lucide="arrow-right" class="w-4 h-4"></i>
-        </a>
-      </div>
-    </div>
-  </header>
-
-  <main>
-    <!-- ==================== 2. HERO SECTION ==================== -->
-    <section id="home" class="relative overflow-hidden bg-gradient-to-br from-white via-blue-50/40 to-slate-100 hero-mesh pt-12 pb-16 lg:pt-20 lg:pb-24">
-      <div class="pointer-events-none absolute -top-24 -right-24 w-96 h-96 rounded-full bg-brand-blue/10 blur-3xl"></div>
-      <div class="pointer-events-none absolute -bottom-24 -left-24 w-80 h-80 rounded-full bg-brand-orange/15 blur-3xl"></div>
-
-      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          <!-- Left Column: Hero Copy & CTAs -->
-          <div class="lg:col-span-7 space-y-6">
-            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/90 border border-blue-200/80 shadow-sm text-brand-navy text-xs font-bold">
-              <span class="w-2 h-2 rounded-full bg-brand-orange animate-pulse"></span>
-              <span>Ethiopian National NGO • Integrated Development &amp; Humanitarian Action</span>
-            </div>
-
-            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-brand-navy tracking-tight leading-[1.12]">
-              Building Resilient Communities. <span class="text-brand-blue">Creating Sustainable Futures.</span>
-            </h1>
-
-            <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl">
-              <strong>HORAA Integrated Development and Humanitarian Organization (HIDHO)</strong> is a legally registered Ethiopian national civil society organization. We deliver integrated humanitarian response and long-term sustainable development across Ethiopia—putting dignity, local leadership, and accountability first.
-            </p>
-
-            <!-- Primary & Secondary CTAs -->
-            <div class="flex flex-wrap items-center gap-3 pt-2">
-              <a href="#pillars" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-brand-blue hover:bg-brand-navy text-white text-sm sm:text-base font-semibold shadow-lg shadow-blue-900/15 transition">
-                <span>Explore Our 5 Pillars</span>
-                <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
-              </a>
-              <a href="#contact" onclick="preselectInquiry('Partnership')" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-brand-orange hover:bg-brand-orangeHover text-white text-sm sm:text-base font-semibold shadow-lg shadow-orange-500/20 transition">
-                <span>Partner With Us</span>
-                <i data-lucide="handshake" class="w-4 h-4"></i>
-              </a>
-            </div>
-
-            <!-- Core Values Mini Strip -->
-            <div class="pt-4 flex flex-wrap items-center gap-2.5 text-xs font-bold text-brand-navy/90">
-              <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/80 border border-slate-200/80 shadow-sm"><i data-lucide="handshake" class="w-3.5 h-3.5 text-brand-blue"></i> Integrity</span>
-              <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/80 border border-slate-200/80 shadow-sm"><i data-lucide="heart" class="w-3.5 h-3.5 text-brand-orange"></i> Compassion</span>
-              <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/80 border border-slate-200/80 shadow-sm"><i data-lucide="users" class="w-3.5 h-3.5 text-pillar-p1"></i> Empowerment</span>
-              <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/80 border border-slate-200/80 shadow-sm"><i data-lucide="clipboard-check" class="w-3.5 h-3.5 text-pillar-p4"></i> Accountability</span>
-              <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/80 border border-slate-200/80 shadow-sm"><i data-lucide="target" class="w-3.5 h-3.5 text-pillar-p5"></i> Impact</span>
-            </div>
-          </div>
-
-          <!-- Right Column: Institutional Mandate & Readiness Card -->
-          <div class="lg:col-span-5">
-            <div class="bg-white/95 backdrop-blur-md rounded-3xl overflow-hidden border border-slate-200/90 shadow-2xl shadow-blue-950/10">
-              <div class="grid grid-cols-5 h-2">
-                <div class="bg-pillar-p1"></div>
-                <div class="bg-pillar-p2"></div>
-                <div class="bg-pillar-p3"></div>
-                <div class="bg-pillar-p4"></div>
-                <div class="bg-pillar-p5"></div>
-              </div>
-
-              <div class="p-6 sm:p-8 space-y-6">
-                <div class="flex items-center justify-between border-b border-slate-100 pb-4">
-                  <div>
-                    <span class="text-xs font-bold uppercase tracking-wider text-brand-orange">Institutional Mandate</span>
-                    <h2 class="text-lg font-extrabold text-brand-navy mt-0.5">Integrated Impact Model</h2>
-                  </div>
-                  <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-brand-blue to-brand-navy text-white flex items-center justify-center shadow-md">
-                    <i data-lucide="award" class="w-6 h-6"></i>
-                  </div>
-                </div>
-
-                <div class="grid grid-cols-2 gap-3 text-sm">
-                  <div class="p-4 rounded-2xl bg-gradient-to-br from-blue-50/80 to-white border border-blue-100">
-                    <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Strategic Pillars</p>
-                    <p class="text-xl font-extrabold text-brand-blue mt-0.5">5 Sectors</p>
-                  </div>
-                  <div class="p-4 rounded-2xl bg-gradient-to-br from-orange-50/80 to-white border border-orange-100">
-                    <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Established</p>
-                    <p class="text-base font-extrabold text-brand-navy mt-1">30/11/2026</p>
-                  </div>
-                  <div class="col-span-2 p-4 rounded-2xl bg-slate-50 border border-slate-200/70 flex items-center justify-between gap-3">
-                    <div>
-                      <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Operational Focus</p>
-                      <p class="text-sm font-bold text-brand-navy mt-0.5">Humanitarian &amp; Development Action Across Ethiopia</p>
-                    </div>
-                    <div class="w-9 h-9 rounded-xl bg-orange-100 text-brand-orange flex items-center justify-center shrink-0">
-                      <i data-lucide="globe" class="w-5 h-5"></i>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="p-4 rounded-2xl bg-gradient-to-r from-brand-navy to-brand-blue text-white flex items-center justify-between gap-4 shadow-md">
-                  <div>
-                    <p class="text-xs text-blue-200 font-medium">Together for People. Together for Change.</p>
-                    <p class="text-sm font-bold mt-0.5">info.horaaidho@proton.me</p>
-                  </div>
-                  <a href="#who" class="shrink-0 px-4 py-2 rounded-xl bg-brand-orange hover:bg-brand-orangeHover text-white text-xs font-bold shadow-sm transition">
-                    Who We Are
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== 3. FIVE INTEGRATED STRATEGIC PILLARS ==================== -->
-    <section id="pillars" class="py-16 lg:py-24 bg-white border-t border-slate-200">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="bg-brand-navy text-white rounded-2xl px-6 py-5 sm:px-8 sm:py-6 mb-10 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-md">
-          <div>
-            <span class="text-xs font-bold uppercase tracking-widest text-brand-orange">Our Programmatic Framework</span>
-            <h2 class="text-xl sm:text-2xl lg:text-3xl font-extrabold mt-1">
-              HORAA delivers impact through <span class="text-brand-orange">five</span> integrated and brand-aligned strategic pillars:
-            </h2>
-          </div>
-          <p class="text-xs sm:text-sm text-blue-200 md:text-right max-w-xs">
-            Click any strategic pillar below to explore flagship interventions, target groups, and SDG alignment.
-          </p>
-        </div>
-
-        <!-- 5 Strategic Pillar Cards Grid -->
-        <div id="pillars-grid" class="grid sm:grid-cols-2 lg:grid-cols-5 gap-4"></div>
-      </div>
-    </section>
-
-    <!-- ==================== 4. WHO WE ARE (TABBED SECTION) ==================== -->
-    <section id="who" class="py-16 lg:py-24 bg-slate-50 border-y border-slate-200">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="max-w-3xl mb-10">
-          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-100 text-brand-orange text-xs font-bold uppercase tracking-widest">
-            Who We Are
-          </span>
-          <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-brand-navy mt-3 leading-tight">
-            An Ethiopian national NGO dedicated to improving the lives and resilience of vulnerable and crisis-affected communities.
-          </h2>
-        </div>
-
-        <!-- Interactive Horizontal Tab Bar -->
-        <div class="mb-8 overflow-x-auto pb-1">
-          <div class="inline-flex items-center gap-2 p-1.5 rounded-2xl bg-white border border-slate-200 shadow-sm min-w-max" role="tablist" aria-label="Who We Are Sections">
-            <button
-              type="button"
-              id="who-tab-story"
-              role="tab"
-              aria-selected="true"
-              aria-controls="who-panel-story"
-              onclick="switchWhoTab('story')"
-              class="who-tab-btn px-4 py-2.5 rounded-xl text-sm font-semibold bg-brand-blue text-white shadow-sm transition flex items-center gap-2"
-            >
-              <i data-lucide="flag" class="w-4 h-4"></i>
-              <span>Our Story</span>
-            </button>
-            <button
-              type="button"
-              id="who-tab-vision"
-              role="tab"
-              aria-selected="false"
-              aria-controls="who-panel-vision"
-              onclick="switchWhoTab('vision')"
-              class="who-tab-btn px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-50 hover:text-brand-blue transition flex items-center gap-2"
-            >
-              <i data-lucide="compass" class="w-4 h-4"></i>
-              <span>Vision &amp; Mission</span>
-            </button>
-            <button
-              type="button"
-              id="who-tab-governance"
-              role="tab"
-              aria-selected="false"
-              aria-controls="who-panel-governance"
-              onclick="switchWhoTab('governance')"
-              class="who-tab-btn px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-50 hover:text-brand-blue transition flex items-center gap-2"
-            >
-              <i data-lucide="landmark" class="w-4 h-4"></i>
-              <span>Governance</span>
-            </button>
-            <button
-              type="button"
-              id="who-tab-values"
-              role="tab"
-              aria-selected="false"
-              aria-controls="who-panel-values"
-              onclick="switchWhoTab('values')"
-              class="who-tab-btn px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-50 hover:text-brand-blue transition flex items-center gap-2"
-            >
-              <i data-lucide="heart-handshake" class="w-4 h-4"></i>
-              <span>Core Values</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- TAB 1: OUR STORY -->
-        <div id="who-panel-story" role="tabpanel" aria-labelledby="who-tab-story" class="who-panel space-y-8">
-          <div class="grid lg:grid-cols-12 gap-8 items-start">
-            <div class="lg:col-span-5">
-              <div class="bg-brand-navy text-white rounded-2xl p-6 sm:p-8 shadow-lg border border-blue-900 relative overflow-hidden">
-                <div class="absolute -top-10 -right-10 w-36 h-36 rounded-full bg-brand-orange/20"></div>
-                <div class="relative space-y-5">
-                  <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-orange text-white text-xs font-bold uppercase tracking-wider">
-                    <i data-lucide="calendar-check" class="w-3.5 h-3.5"></i>
-                    30 November 2026
-                  </span>
-                  <div>
-                    <h3 class="text-xl sm:text-2xl font-extrabold leading-snug">HORAA Established &amp; Legally Registered</h3>
-                    <p class="text-sm text-blue-200 mt-1">Ethiopian National Civil Society Organization</p>
-                  </div>
-
-                  <div class="space-y-3 pt-2 border-t border-white/15 text-sm">
-                    <div class="flex items-center justify-between gap-4">
-                      <span class="text-blue-200">Legal Status</span>
-                      <span class="font-semibold text-white text-right">Ethiopian National CSO</span>
-                    </div>
-                    <div class="flex items-center justify-between gap-4">
-                      <span class="text-blue-200">Programmatic Scope</span>
-                      <span class="font-semibold text-white text-right">5 Integrated Strategic Pillars</span>
-                    </div>
-                    <div class="flex items-center justify-between gap-4">
-                      <span class="text-blue-200">Institutional Email</span>
-                      <a href="mailto:info.horaaidho@proton.me" class="font-semibold text-brand-orange hover:underline break-all text-right">info.horaaidho@proton.me</a>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div class="lg:col-span-7 space-y-5">
-              <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-4">
-                <h3 class="text-xl font-bold text-brand-navy">Built for Modern Humanitarian Action &amp; Sustainable Development</h3>
-                <p class="text-slate-600 leading-relaxed">
-                  <strong>HORAA Integrated Development and Humanitarian Organization (HIDHO)</strong> was formally established on <strong>30 November 2026</strong> as an Ethiopian national NGO built from the ground up to bridge urgent humanitarian response with long-term, locally led sustainable development across Ethiopia.
-                </p>
-                <p class="text-slate-600 leading-relaxed">
-                  Designed with institutional integrity, modern governance, digital accountability, and community-centered programming at its core, HORAA brings together multidisciplinary technical expertise ready to partner with local communities, government bureaus, UN agencies, and international donors to deliver measurable, lasting resilience.
-                </p>
-              </div>
-
-              <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                <div class="bg-white rounded-xl p-4 border border-slate-200 shadow-sm">
-                  <div class="w-8 h-8 rounded-lg bg-blue-50 text-brand-blue flex items-center justify-center mb-2">
-                    <i data-lucide="clipboard-check" class="w-4 h-4"></i>
-                  </div>
-                  <h4 class="text-sm font-bold text-brand-navy">Accountability</h4>
-                  <p class="text-xs text-slate-500 mt-1">Transparent stewardship to communities &amp; donors.</p>
-                </div>
-                <div class="bg-white rounded-xl p-4 border border-slate-200 shadow-sm">
-                  <div class="w-8 h-8 rounded-lg bg-teal-50 text-pillar-p5 flex items-center justify-center mb-2">
-                    <i data-lucide="users" class="w-4 h-4"></i>
-                  </div>
-                  <h4 class="text-sm font-bold text-brand-navy">Inclusion</h4>
-                  <p class="text-xs text-slate-500 mt-1">Dignity, equity, and leaving no one behind.</p>
-                </div>
-                <div class="bg-white rounded-xl p-4 border border-slate-200 shadow-sm">
-                  <div class="w-8 h-8 rounded-lg bg-orange-50 text-brand-orange flex items-center justify-center mb-2">
-                    <i data-lucide="handshake" class="w-4 h-4"></i>
-                  </div>
-                  <h4 class="text-sm font-bold text-brand-navy">Partnership</h4>
-                  <p class="text-xs text-slate-500 mt-1">Locally led collaboration for collective impact.</p>
-                </div>
-                <div class="bg-white rounded-xl p-4 border border-slate-200 shadow-sm">
-                  <div class="w-8 h-8 rounded-lg bg-emerald-50 text-pillar-p1 flex items-center justify-center mb-2">
-                    <i data-lucide="sprout" class="w-4 h-4"></i>
-                  </div>
-                  <h4 class="text-sm font-bold text-brand-navy">Sustainability</h4>
-                  <p class="text-xs text-slate-500 mt-1">Resilient systems built for the long term.</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- TAB 2: VISION & MISSION -->
-        <div id="who-panel-vision" role="tabpanel" aria-labelledby="who-tab-vision" class="who-panel hidden space-y-6">
-          <div class="grid md:grid-cols-2 gap-6">
-            <div class="bg-white rounded-2xl p-7 sm:p-8 border border-slate-200 shadow-sm flex flex-col justify-between">
-              <div>
-                <div class="w-12 h-12 rounded-xl bg-blue-50 text-brand-blue flex items-center justify-center mb-5">
-                  <i data-lucide="eye" class="w-6 h-6"></i>
-                </div>
-                <span class="text-xs font-bold uppercase tracking-widest text-brand-blue">Our Aspiration</span>
-                <h3 class="text-2xl font-extrabold text-brand-navy mt-1 mb-4">Our Vision</h3>
-                <p class="text-slate-600 text-base leading-relaxed">
-                  Empowered people, resilient communities, and sustainable futures where every individual lives with dignity, opportunity, and security.
-                </p>
-              </div>
-            </div>
-
-            <div class="bg-white rounded-2xl p-7 sm:p-8 border border-slate-200 shadow-sm flex flex-col justify-between">
-              <div>
-                <div class="w-12 h-12 rounded-xl bg-orange-50 text-brand-orange flex items-center justify-center mb-5">
-                  <i data-lucide="compass" class="w-6 h-6"></i>
-                </div>
-                <span class="text-xs font-bold uppercase tracking-widest text-brand-orange">Our Purpose</span>
-                <h3 class="text-2xl font-extrabold text-brand-navy mt-1 mb-4">Our Mission</h3>
-                <p class="text-slate-600 text-base leading-relaxed">
-                  To design and deliver integrated, community-driven humanitarian and development solutions across climate resilience, youth economic empowerment, health and nutrition, inclusive education, and social protection—leaving no one behind.
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <div class="bg-white rounded-2xl p-5 border border-slate-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-            <p class="text-sm text-slate-600">Learn how HORAA's Board of Directors and Executive Leadership turn our vision into accountable action.</p>
-            <button type="button" onclick="switchWhoTab('governance')" class="shrink-0 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-blue hover:bg-brand-navy text-white text-sm font-semibold transition">
-              <span>Explore Our Governance &amp; Leadership</span>
-              <i data-lucide="arrow-right" class="w-4 h-4"></i>
-            </button>
-          </div>
-        </div>
-
-        <!-- TAB 3: GOVERNANCE (CONTAINS OUR TEAM FILE) -->
-        <div id="who-panel-governance" role="tabpanel" aria-labelledby="who-tab-governance" class="who-panel hidden space-y-6">
-          <div class="bg-white rounded-2xl p-6 sm:p-8 border-l-4 border-brand-blue shadow-sm">
-            <span class="text-xs font-bold uppercase tracking-widest text-brand-orange">Institutional Governance</span>
-            <h3 class="text-xl sm:text-2xl font-extrabold text-brand-navy mt-1 mb-3">Governance &amp; Management Structure</h3>
-            <p class="text-slate-600 leading-relaxed">
-              HORAA is led by Board of Directors which provides strategic and higher level support and leadership which enables the organization to attain its organizational vision. The management of the organization is headed by the Executive Director who follows the day-to-day program/project activities &amp; administrative matters and has qualified technical staff in various disciplines. The Executive Director, Program Director and Finance Director, Finance Manager, and other staff members operate with defined mandates and responsibilities as well as shared and complimentary duties in the fields of program, finance, and administration.
-            </p>
-          </div>
-
-          <div class="grid lg:grid-cols-2 gap-6">
-            <!-- Board of Directors -->
-            <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm flex flex-col justify-between space-y-5">
-              <div class="space-y-3">
-                <div class="flex items-center justify-between">
-                  <span class="px-3 py-1 rounded-full bg-blue-50 text-brand-blue text-xs font-extrabold uppercase tracking-wider">Governance</span>
-                  <i data-lucide="landmark" class="w-5 h-5 text-brand-blue"></i>
-                </div>
-                <h4 class="text-xl font-extrabold text-brand-navy">Board of Directors</h4>
-                <p class="text-sm font-semibold text-brand-blue">Strategic oversight guided by inclusive leadership.</p>
-                <p class="text-sm text-slate-600 leading-relaxed">
-                  The Board provides strategic direction and oversight of organizational performance, financial stewardship, risk management, regulatory compliance, accountability, and institutional sustainability. It meets quarterly to review organizational progress, assess strategic priorities, and guide key governance decisions.
-                </p>
-              </div>
-              <div class="pt-4 border-t border-slate-100 flex flex-wrap gap-2">
-                <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold">Meets quarterly</span>
-                <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold">Strategic direction</span>
-                <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold">Organizational performance</span>
-                <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold">Financial stewardship</span>
-                <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold">Risk management</span>
-                <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold">Regulatory compliance</span>
-                <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold">Accountability</span>
-                <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold">Institutional sustainability</span>
-              </div>
-            </div>
-
-            <!-- Executive Leadership -->
-            <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm flex flex-col justify-between space-y-5">
-              <div class="space-y-3">
-                <div class="flex items-center justify-between">
-                  <span class="px-3 py-1 rounded-full bg-orange-50 text-brand-orange text-xs font-extrabold uppercase tracking-wider">Leadership</span>
-                  <i data-lucide="briefcase" class="w-5 h-5 text-brand-orange"></i>
-                </div>
-                <h4 class="text-xl font-extrabold text-brand-navy">Executive Leadership</h4>
-                <p class="text-sm font-semibold text-brand-orange">Turning strategy into action through collaborative leadership.</p>
-                <p class="text-sm text-slate-600 leading-relaxed">
-                  Led by the Executive Director, HORAA executive leadership provides strategic and operational direction, translating the Board's priorities into effective implementation and measurable results. The leadership team oversees organizational priorities, programs, financial and operational management, human resources, partnerships, compliance, digital transformation, and institutional development. Through collaboration, performance accountability, and evidence-based decision-making, it drives operational excellence, program quality, and long-term sustainability.
-                </p>
-              </div>
-              <div class="pt-4 border-t border-slate-100 flex flex-wrap gap-2">
-                <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold">Programs</span>
-                <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold">Financial &amp; operational management</span>
-                <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold">Human resources</span>
-                <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold">Partnerships</span>
-                <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold">Compliance</span>
-                <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold">Digital transformation</span>
-                <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold">Institutional development</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Our Team File Trigger Box -->
-          <div class="bg-gradient-to-r from-brand-navy to-brand-blue text-white rounded-2xl p-6 sm:p-7 flex flex-col lg:flex-row lg:items-center justify-between gap-6 shadow-lg">
-            <div class="space-y-1.5">
-              <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-brand-orange">
-                <i data-lucide="folder-open" class="w-4 h-4"></i>
-                <span>Our Team File</span>
-              </div>
-              <h4 class="text-lg sm:text-xl font-bold">HORAA Board of Directors &amp; Executive Leadership Directory</h4>
-              <p class="text-sm text-blue-100 max-w-2xl">
-                Click the <strong>Our Team File</strong> button to open and view the portraits, names, and positions of all 10 Board and Executive Leadership members.
-              </p>
-            </div>
-            <div class="flex flex-wrap items-center gap-3 shrink-0">
-              <button
-                type="button"
-                id="toggle-team-file-btn"
-                onclick="toggleGovernanceTeamFile()"
-                aria-expanded="false"
-                aria-controls="governance-team-viewer"
-                class="px-5 py-3 rounded-xl bg-brand-orange hover:bg-brand-orangeHover text-white text-sm font-semibold shadow-md transition inline-flex items-center gap-2"
-              >
-                <i data-lucide="folder-open" class="w-4 h-4"></i>
-                <span id="toggle-team-file-label">Open Our Team File (View Photos)</span>
-              </button>
-            </div>
-          </div>
-
-          <!-- NESTED OUR TEAM VIEWER (HIDDEN UNTIL CLICKED) -->
-          <div id="governance-team-viewer" class="hidden space-y-8 pt-2">
-            <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-              <div>
-                <span class="text-xs font-bold uppercase tracking-widest text-brand-orange">Our Team File • Opened</span>
-                <h3 class="text-xl sm:text-2xl font-extrabold text-brand-navy mt-0.5">Our Leadership &amp; Technical Team</h3>
-                <p class="text-sm text-slate-600 mt-1">Board of Directors and Executive Leadership driving accountable impact across Ethiopia.</p>
-              </div>
-              <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter Team Members">
-                <button type="button" onclick="filterTeam('all')" data-team-filter="all" class="team-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-brand-blue text-white shadow-sm transition">
-                  All Team (10)
-                </button>
-                <button type="button" onclick="filterTeam('board')" data-team-filter="board" class="team-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
-                  Board of Directors (5)
-                </button>
-                <button type="button" onclick="filterTeam('exec')" data-team-filter="exec" class="team-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
-                  Executive &amp; Staff (5)
-                </button>
-              </div>
-            </div>
-
-            <!-- Board of Directors Group -->
-            <div id="team-section-board" class="space-y-4">
-              <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-slate-200 pb-3">
-                <div class="flex items-center gap-2.5">
-                  <div class="w-9 h-9 rounded-xl bg-blue-100 text-brand-blue flex items-center justify-center">
-                    <i data-lucide="landmark" class="w-4 h-4"></i>
-                  </div>
-                  <div>
-                    <span class="text-[11px] font-bold uppercase tracking-widest text-brand-blue">Governance</span>
-                    <h4 class="text-lg font-extrabold text-brand-navy leading-tight">Board of Directors</h4>
-                  </div>
-                </div>
-                <p class="text-xs text-slate-500">Strategic oversight, financial stewardship &amp; institutional accountability</p>
-              </div>
-              <div id="team-board-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-5"></div>
-            </div>
-
-            <!-- Executive Leadership & Staff Group -->
-            <div id="team-section-exec" class="space-y-4">
-              <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-slate-200 pb-3">
-                <div class="flex items-center gap-2.5">
-                  <div class="w-9 h-9 rounded-xl bg-orange-100 text-brand-orange flex items-center justify-center">
-                    <i data-lucide="briefcase" class="w-4 h-4"></i>
-                  </div>
-                  <div>
-                    <span class="text-[11px] font-bold uppercase tracking-widest text-brand-orange">Management &amp; Operations</span>
-                    <h4 class="text-lg font-extrabold text-brand-navy leading-tight">Executive Leadership &amp; Staff</h4>
-                  </div>
-                </div>
-                <p class="text-xs text-slate-500">Day-to-day program delivery, financial controls, internal audit &amp; administration</p>
-              </div>
-              <div id="team-exec-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-5"></div>
-            </div>
-          </div>
-        </div>
-
-        <!-- TAB 4: CORE VALUES -->
-        <div id="who-panel-values" role="tabpanel" aria-labelledby="who-tab-values" class="who-panel hidden">
-          <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-4">
-            <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-3">
-              <div class="w-11 h-11 rounded-xl bg-blue-50 text-brand-blue flex items-center justify-center">
-                <i data-lucide="handshake" class="w-5 h-5"></i>
-              </div>
-              <h4 class="text-lg font-bold text-brand-navy">Integrity</h4>
-              <p class="text-sm text-slate-600 leading-relaxed">Upholding the highest ethical standards, honesty, and transparency in every partnership and resource entrusted to us.</p>
-            </div>
-            <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-3">
-              <div class="w-11 h-11 rounded-xl bg-orange-50 text-brand-orange flex items-center justify-center">
-                <i data-lucide="heart-handshake" class="w-5 h-5"></i>
-              </div>
-              <h4 class="text-lg font-bold text-brand-navy">Compassion</h4>
-              <p class="text-sm text-slate-600 leading-relaxed">Responding to human need with empathy, dignity, and respect for vulnerable and crisis-affected communities.</p>
-            </div>
-            <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-3">
-              <div class="w-11 h-11 rounded-xl bg-emerald-50 text-pillar-p1 flex items-center justify-center">
-                <i data-lucide="users" class="w-5 h-5"></i>
-              </div>
-              <h4 class="text-lg font-bold text-brand-navy">Empowerment</h4>
-              <p class="text-sm text-slate-600 leading-relaxed">Strengthening local capacity, youth agency, and community leadership so people shape their own sustainable futures.</p>
-            </div>
-            <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-3">
-              <div class="w-11 h-11 rounded-xl bg-indigo-50 text-pillar-p4 flex items-center justify-center">
-                <i data-lucide="clipboard-check" class="w-5 h-5"></i>
-              </div>
-              <h4 class="text-lg font-bold text-brand-navy">Accountability</h4>
-              <p class="text-sm text-slate-600 leading-relaxed">Remaining answerable to affected populations, ACSO regulations, and institutional donors through rigorous MEAL and safeguarding.</p>
-            </div>
-            <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-3 sm:col-span-2 lg:col-span-1">
-              <div class="w-11 h-11 rounded-xl bg-teal-50 text-pillar-p5 flex items-center justify-center">
-                <i data-lucide="target" class="w-5 h-5"></i>
-              </div>
-              <h4 class="text-lg font-bold text-brand-navy">Impact</h4>
-              <p class="text-sm text-slate-600 leading-relaxed">Focusing on evidence-based, measurable, and lasting improvements in community resilience and well-being.</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Impact & Readiness Metrics Bar -->
-        <div class="mt-12 grid grid-cols-2 lg:grid-cols-4 gap-4">
-          <div class="bg-white rounded-2xl p-5 border border-slate-200 text-center shadow-sm">
-            <p class="text-3xl font-extrabold text-brand-blue">5</p>
-            <p class="text-xs sm:text-sm font-semibold text-slate-600 mt-1">Integrated Strategic Pillars</p>
-          </div>
-          <div class="bg-white rounded-2xl p-5 border border-slate-200 text-center shadow-sm">
-            <p class="text-3xl font-extrabold text-emerald-600">100%</p>
-            <p class="text-xs sm:text-sm font-semibold text-slate-600 mt-1">Community-Centered Action</p>
-          </div>
-          <div class="bg-white rounded-2xl p-5 border border-slate-200 text-center shadow-sm">
-            <p class="text-3xl font-extrabold text-brand-orange">National</p>
-            <p class="text-xs sm:text-sm font-semibold text-slate-600 mt-1">Ethiopian Civil Society Reach</p>
-          </div>
-          <div class="bg-white rounded-2xl p-5 border border-slate-200 text-center shadow-sm">
-            <p class="text-3xl font-extrabold text-brand-navy">Multi-Sector</p>
-            <p class="text-xs sm:text-sm font-semibold text-slate-600 mt-1">Humanitarian &amp; Dev. Reach</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== 5. DONOR HUB & TRANSPARENCY ==================== -->
-    <section id="transparency" class="py-16 lg:py-24 bg-white">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
-          <div>
-            <span class="text-xs font-bold uppercase tracking-widest text-brand-orange">Accountability &amp; Donor Hub</span>
-            <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-navy mt-1">Transparency &amp; Institutional Frameworks</h2>
-            <p class="text-slate-600 mt-2 max-w-2xl">
-              Review our legal registration profile, governance standards, safeguarding frameworks, and strategic priorities designed for institutional donor due diligence.
-            </p>
-          </div>
-
-          <div class="flex flex-wrap gap-2" role="tablist" aria-label="Document Categories">
-            <button type="button" onclick="filterDocs('all')" class="doc-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-brand-blue text-white transition" data-filter="all">All</button>
-            <button type="button" onclick="filterDocs('governance')" class="doc-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition" data-filter="governance">Governance &amp; Legal</button>
-            <button type="button" onclick="filterDocs('safeguarding')" class="doc-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition" data-filter="safeguarding">Safeguarding &amp; PSEA</button>
-            <button type="button" onclick="filterDocs('strategy')" class="doc-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition" data-filter="strategy">Strategic Plans</button>
-          </div>
-        </div>
-
-        <div id="docs-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
-      </div>
-    </section>
-
-    <!-- ==================== 6. GET INVOLVED (INSTITUTIONAL PARTNERSHIPS) ==================== -->
-    <section id="get-involved" class="py-16 lg:py-24 bg-slate-50 border-t border-slate-200">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center max-w-2xl mx-auto mb-10">
-          <span class="text-xs font-bold uppercase tracking-widest text-brand-orange">Collaborate With HIDHO</span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-navy mt-1">Get Involved</h2>
-          <p class="text-slate-600 mt-2">
-            Partner with HORAA (HIDHO) to co-design and deliver locally led humanitarian response and sustainable development across Ethiopia.
-          </p>
-        </div>
-
-        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8">
-          <div class="grid md:grid-cols-12 gap-8 items-center">
-            <div class="md:col-span-7 space-y-4">
-              <span class="inline-block px-3 py-1 rounded-full bg-blue-50 text-brand-blue text-xs font-bold">For UN Agencies, INGOs &amp; Bilateral Donors</span>
-              <h3 class="text-2xl font-bold text-brand-navy">Strategic Co-Implementation &amp; Consortium Partnerships</h3>
-              <p class="text-slate-600 leading-relaxed">
-                HORAA (HIDHO) brings deep local presence across Ethiopia, full legal compliance, and a multi-sectoral team ready for rapid humanitarian deployment and long-term resilience programming.
-              </p>
-              <ul class="space-y-2 text-sm text-slate-700">
-                <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600"></i> Localization-aligned sub-granting &amp; consortium leadership</li>
-                <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600"></i> Transparent financial controls &amp; M&amp;E reporting standards</li>
-                <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600"></i> Zero-tolerance Safeguarding &amp; PSEA compliance</li>
-              </ul>
-            </div>
-            <div class="md:col-span-5 bg-slate-50 rounded-2xl p-6 border border-slate-200 space-y-4">
-              <h4 class="font-bold text-brand-navy">Initiate a Partnership Dialogue</h4>
-              <p class="text-sm text-slate-600">Connect with our partnerships desk to schedule an introductory briefing and explore joint programming opportunities.</p>
-              <a href="#contact" onclick="preselectInquiry('Partnership')" class="w-full inline-flex justify-center items-center gap-2 px-5 py-3 rounded-xl bg-brand-orange hover:bg-brand-orangeHover text-white font-semibold transition">
-                <span>Contact Partnerships Desk</span>
-                <i data-lucide="arrow-right" class="w-4 h-4"></i>
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== 7. CONTACT & SAFEGUARDING CHANNEL ==================== -->
-    <section id="contact" class="py-16 lg:py-24 bg-white border-t border-slate-200">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid lg:grid-cols-12 gap-10">
-          <!-- Left Column: Adama HQ + Confidential Safeguarding Channel -->
-          <div class="lg:col-span-5 space-y-6">
-            <div>
-              <span class="text-xs font-bold uppercase tracking-widest text-brand-orange">Reach Out</span>
-              <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-navy mt-1">Contact Us</h2>
-              <div class="mt-3 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-200 text-brand-navy text-xs font-bold">
-                <i data-lucide="shield-check" class="w-4 h-4 text-brand-blue shrink-0"></i>
-                <span>ACSO Registered CSO • Reg. No. 8259 • Adama, Ethiopia</span>
-              </div>
-              <p class="text-slate-600 mt-3">
-                Connect with HORAA (HIDHO) for institutional partnerships, program inquiries, or media.
-              </p>
-            </div>
-
-            <div class="space-y-4 bg-slate-50 rounded-2xl p-6 border border-slate-200">
-              <div class="flex items-start gap-3.5">
-                <div class="w-10 h-10 rounded-xl bg-blue-100 text-brand-blue flex items-center justify-center shrink-0">
-                  <i data-lucide="map-pin" class="w-5 h-5"></i>
-                </div>
-                <div>
-                  <h3 class="text-sm font-bold text-brand-navy">Head Office</h3>
-                  <p class="text-sm text-slate-600">Adama, Ethiopia</p>
-                </div>
-              </div>
-
-              <div class="flex items-start gap-3.5">
-                <div class="w-10 h-10 rounded-xl bg-blue-100 text-brand-blue flex items-center justify-center shrink-0">
-                  <i data-lucide="phone" class="w-5 h-5"></i>
-                </div>
-                <div>
-                  <h3 class="text-sm font-bold text-brand-navy">Phone Numbers</h3>
-                  <div class="flex flex-col space-y-1 mt-0.5">
-                    <a href="tel:+251915809002" class="text-sm font-semibold text-brand-blue hover:underline">+251 91 580 9002</a>
-                    <a href="tel:+251910258512" class="text-sm font-semibold text-brand-blue hover:underline">+251 91 025 8512</a>
-                  </div>
-                </div>
-              </div>
-
-              <div class="flex items-start gap-3.5">
-                <div class="w-10 h-10 rounded-xl bg-blue-100 text-brand-blue flex items-center justify-center shrink-0">
-                  <i data-lucide="mail" class="w-5 h-5"></i>
-                </div>
-                <div>
-                  <h3 class="text-sm font-bold text-brand-navy">Official Institutional Email</h3>
-                  <a href="mailto:info.horaaidho@proton.me" class="text-sm font-semibold text-brand-blue hover:underline break-all">info.horaaidho@proton.me</a>
-                </div>
-              </div>
-
-              <div class="flex items-start gap-3.5">
-                <div class="w-10 h-10 rounded-xl bg-blue-100 text-brand-blue flex items-center justify-center shrink-0">
-                  <i data-lucide="shield-check" class="w-5 h-5"></i>
-                </div>
-                <div>
-                  <h3 class="text-sm font-bold text-brand-navy">Legal Registration</h3>
-                  <p class="text-sm text-slate-600">ACSO Registry No. 8259 (Registered 30/11/2026)</p>
-                </div>
-              </div>
-            </div>
-
-            <!-- Confidential Feedback & Safeguarding (AAP) Channel -->
-            <div class="rounded-2xl p-6 bg-teal-50 border-2 border-teal-200 space-y-3">
-              <div class="flex items-center gap-2.5 text-pillar-p5">
-                <i data-lucide="lock" class="w-5 h-5"></i>
-                <h3 class="font-bold text-base">Confidential Feedback &amp; Safeguarding (AAP) Channel</h3>
-              </div>
-              <p class="text-sm text-slate-700 leading-relaxed">
-                HORAA maintains a strict zero-tolerance policy toward sexual exploitation, abuse, harassment (PSEA), and fraud. Community members, partners, and staff can report concerns confidentially using the form on the right by selecting <strong>"Safeguarding / Feedback"</strong> or emailing <a href="mailto:info.horaaidho@proton.me" class="font-semibold text-pillar-p5 underline">info.horaaidho@proton.me</a>.
-              </p>
-            </div>
-          </div>
-
-          <!-- Right Column: Interactive Contact / Partnership Inquiry Form -->
-          <div class="lg:col-span-7">
-            <div class="bg-slate-50 rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm">
-              <h3 class="text-xl font-bold text-brand-navy mb-1">Send an Inquiry</h3>
-              <p class="text-sm text-slate-600 mb-6">Select your inquiry type and our team will respond promptly.</p>
-
-              <div id="form-success" class="hidden rounded-2xl bg-emerald-50 border border-emerald-200 p-6 text-center space-y-3">
-                <div class="w-12 h-12 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto">
-                  <i data-lucide="check" class="w-6 h-6"></i>
-                </div>
-                <h4 class="text-lg font-bold text-emerald-900">Message Received</h4>
-                <p id="form-success-details" class="text-sm text-emerald-800"></p>
-                <button type="button" onclick="resetContactForm()" class="mt-2 px-4 py-2 rounded-xl bg-emerald-700 text-white text-sm font-semibold hover:bg-emerald-800 transition">
-                  Send Another Inquiry
-                </button>
-              </div>
-
-              <form id="contact-form" class="space-y-4">
-                <div class="grid sm:grid-cols-2 gap-4">
-                  <div>
-                    <label for="contact-name" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Full Name *</label>
-                    <input id="contact-name" type="text" required placeholder="e.g. Abebe Bikila" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-brand-blue" />
-                  </div>
-                  <div>
-                    <label for="contact-org" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Organization / Affiliation</label>
-                    <input id="contact-org" type="text" placeholder="e.g. UN Agency, INGO, Donor, Community" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-brand-blue" />
-                  </div>
-                </div>
-
-                <div class="grid sm:grid-cols-2 gap-4">
-                  <div>
-                    <label for="contact-email" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Email Address *</label>
-                    <input id="contact-email" type="email" required placeholder="name@organization.org" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-brand-blue" />
-                  </div>
-                  <div>
-                    <label for="contact-type" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Inquiry Type *</label>
-                    <select id="contact-type" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-brand-blue">
-                      <option value="Partnership">Partnership</option>
-                      <option value="General Inquiry">General Inquiry</option>
-                      <option value="Safeguarding / Feedback">Safeguarding / Feedback</option>
-                    </select>
-                  </div>
-                </div>
-
-                <div>
-                  <label for="contact-message" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Message *</label>
-                  <textarea id="contact-message" rows="4" required placeholder="Please share details of your partnership interest, question, or feedback..." class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-brand-blue"></textarea>
-                </div>
-
-                <button type="submit" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-brand-blue hover:bg-brand-navy text-white font-semibold shadow-sm transition">
-                  <span>Submit Inquiry</span>
-                  <i data-lucide="send" class="w-4 h-4"></i>
-                </button>
-              </form>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- ==================== 8. BRANDED FOOTER ==================== -->
-  <footer class="bg-brand-navy text-white pt-14 pb-8 border-t border-blue-900">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="pb-10 mb-10 border-b border-white/15 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
-        <div class="flex items-center gap-3">
-          <div class="w-11 h-11 rounded-full border-2 border-white/30 flex items-center justify-center text-brand-orange">
-            <i data-lucide="globe" class="w-6 h-6"></i>
-          </div>
-          <div>
-            <p class="text-lg sm:text-xl font-bold leading-snug">
-              Together for People. Together for <span class="text-brand-orange">Change.</span>
-            </p>
-            <p class="text-xs sm:text-sm text-blue-200 italic mt-0.5">
-              Empowered People. Resilient Communities. Sustainable Futures.
-            </p>
-          </div>
-        </div>
-
-        <svg class="h-11 w-auto" viewBox="0 0 260 66" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="HORAA Footer Logo">
+          </svg></span>
+        <span class="hidden dark:block"><svg class="h-11 w-auto" viewBox="0 0 260 66" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="HORAA Footer Logo">
           <path d="M8 8H16.5V21.5H29.5V8H38V42H29.5V28.5H16.5V42H8V8Z" fill="#FFFFFF"/>
           <circle cx="64" cy="25" r="16" stroke="#FFFFFF" stroke-width="5.5" fill="none"/>
           <circle cx="64" cy="17.5" r="3.2" fill="#F97316"/>
@@ -897,947 +192,827 @@
           <path d="M172.5 8H181.8L194.5 42H185.4L182.9 34.8H171.1L168.6 42H159.8L172.5 8ZM180.6 28.2L177 17.5L173.4 28.2H180.6Z" fill="#FFFFFF"/>
           <text x="8" y="54" fill="#BFDBFE" font-family="Inter, sans-serif" font-size="9.5" font-weight="600">Integrated Development &amp;</text>
           <text x="8" y="64" fill="#BFDBFE" font-family="Inter, sans-serif" font-size="9.5" font-weight="600">Humanitarian Organization</text>
-        </svg>
+        </svg></span>
+      </a>
+      <nav class="hidden xl:flex items-center gap-0.5" aria-label="Main">
+        <a class="nav-link" href="#home">Home</a>
+        <a class="nav-link" href="#pillars">Strategic Pillars</a>
+        <a class="nav-link" href="#who">Who We Are</a>
+        <a class="nav-link" href="#transparency">Transparency</a>
+        <a class="nav-link" href="#get-involved">Get Involved</a>
+        <a class="nav-link" href="#contact">Contact</a>
+      </nav>
+      <div class="flex items-center gap-2">
+        <button type="button" id="theme-btn" class="w-11 h-11 grid place-items-center rounded-full hover:bg-tint" aria-label="Switch to dark mode">
+          <span class="dark:hidden"><i data-lucide="moon" class="w-5 h-5"></i></span><span class="hidden dark:block"><i data-lucide="sun" class="w-5 h-5"></i></span>
+        </button>
+        <button type="button" data-action="support" class="btn-flame hidden sm:inline-flex min-h-[2.75rem] px-5 text-sm whitespace-nowrap">Support / Partner</button>
+        <button type="button" id="menu-btn" class="xl:hidden w-11 h-11 grid place-items-center rounded-full hover:bg-tint" aria-label="Open menu" aria-haspopup="dialog"><i data-lucide="menu" class="w-6 h-6"></i></button>
       </div>
+    </div>
+  </header>
 
-      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 pb-10">
-        <div class="space-y-3">
-          <h4 class="text-sm font-bold uppercase tracking-wider text-brand-orange">Legal Credentials</h4>
-          <p class="text-sm text-blue-100 leading-relaxed">
-            <strong>HORAA Integrated Development and Humanitarian Organization (HIDHO)</strong> is registered with the Authority for Civil Society Organizations (ACSO), Federal Democratic Republic of Ethiopia.
-          </p>
-          <p class="text-xs text-blue-200 font-semibold">
-            ACSO Registry No. 8259 • Registered 30/11/2026
-          </p>
+  <dialog id="drawer" class="w-[min(21rem,88vw)] bg-card text-ink p-5" aria-label="Menu">
+    <div class="flex items-center justify-between mb-4">
+      <span class="dark:hidden block"><svg class="h-12 w-auto" viewBox="0 0 260 66" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="HORAA Integrated Development & Humanitarian Organization Logo">
+            <path d="M8 8H16.5V21.5H29.5V8H38V42H29.5V28.5H16.5V42H8V8Z" fill="#0038A8"/>
+            <circle cx="64" cy="25" r="16" stroke="#0038A8" stroke-width="5.5" fill="#FFFFFF"/>
+            <circle cx="64" cy="17.5" r="3.2" fill="#F97316"/>
+            <path d="M55.5 20.5C58.5 23 61.2 24.5 64 24.5C66.8 24.5 69.5 23 72.5 20.5C71.5 24 69 27.5 66.8 29.5L69.5 36.5L64 32.5L58.5 36.5L61.2 29.5C59 27.5 56.5 24 55.5 20.5Z" fill="#F97316"/>
+            <path d="M90 8H105.5C113.2 8 118 12.2 118 18.8C118 23.6 115.2 27.2 110.8 28.6L119 42H109.5L102.4 29.8H98.5V42H90V8ZM98.5 14.8V23.2H104.8C107.8 23.2 109.5 21.5 109.5 19C109.5 16.4 107.8 14.8 104.8 14.8H98.5Z" fill="#0038A8"/>
+            <path d="M135.5 8H144.8L157.5 42H148.4L145.9 34.8H134.1L131.6 42H122.8L135.5 8ZM143.6 28.2L140 17.5L136.4 28.2H143.6Z" fill="#0038A8"/>
+            <path d="M172.5 8H181.8L194.5 42H185.4L182.9 34.8H171.1L168.6 42H159.8L172.5 8ZM180.6 28.2L177 17.5L173.4 28.2H180.6Z" fill="#0038A8"/>
+            <text x="8" y="54" fill="#0038A8" font-family="Inter, sans-serif" font-size="9.5" font-weight="700" letter-spacing="0.2">Integrated Development &amp;</text>
+            <text x="8" y="64" fill="#0A2E73" font-family="Inter, sans-serif" font-size="9.5" font-weight="700" letter-spacing="0.2">Humanitarian Organization</text>
+          </svg></span><span class="hidden dark:block"><svg class="h-11 w-auto" viewBox="0 0 260 66" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="HORAA Footer Logo">
+          <path d="M8 8H16.5V21.5H29.5V8H38V42H29.5V28.5H16.5V42H8V8Z" fill="#FFFFFF"/>
+          <circle cx="64" cy="25" r="16" stroke="#FFFFFF" stroke-width="5.5" fill="none"/>
+          <circle cx="64" cy="17.5" r="3.2" fill="#F97316"/>
+          <path d="M55.5 20.5C58.5 23 61.2 24.5 64 24.5C66.8 24.5 69.5 23 72.5 20.5C71.5 24 69 27.5 66.8 29.5L69.5 36.5L64 32.5L58.5 36.5L61.2 29.5C59 27.5 56.5 24 55.5 20.5Z" fill="#F97316"/>
+          <path d="M90 8H105.5C113.2 8 118 12.2 118 18.8C118 23.6 115.2 27.2 110.8 28.6L119 42H109.5L102.4 29.8H98.5V42H90V8ZM98.5 14.8V23.2H104.8C107.8 23.2 109.5 21.5 109.5 19C109.5 16.4 107.8 14.8 104.8 14.8H98.5Z" fill="#FFFFFF"/>
+          <path d="M135.5 8H144.8L157.5 42H148.4L145.9 34.8H134.1L131.6 42H122.8L135.5 8ZM143.6 28.2L140 17.5L136.4 28.2H143.6Z" fill="#FFFFFF"/>
+          <path d="M172.5 8H181.8L194.5 42H185.4L182.9 34.8H171.1L168.6 42H159.8L172.5 8ZM180.6 28.2L177 17.5L173.4 28.2H180.6Z" fill="#FFFFFF"/>
+          <text x="8" y="54" fill="#BFDBFE" font-family="Inter, sans-serif" font-size="9.5" font-weight="600">Integrated Development &amp;</text>
+          <text x="8" y="64" fill="#BFDBFE" font-family="Inter, sans-serif" font-size="9.5" font-weight="600">Humanitarian Organization</text>
+        </svg></span>
+      <button type="button" data-close class="w-11 h-11 grid place-items-center rounded-full hover:bg-tint" aria-label="Close menu"><i data-lucide="x" class="w-6 h-6"></i></button>
+    </div>
+    <nav class="flex flex-col" aria-label="Mobile">
+      <a class="drawer-link" href="#home">Home</a>
+      <a class="drawer-link" href="#pillars">Strategic Pillars</a>
+      <a class="drawer-link" href="#who">Who We Are</a>
+      <a class="drawer-link" href="#transparency">Transparency</a>
+      <a class="drawer-link" href="#get-involved">Get Involved</a>
+      <a class="drawer-link" href="#contact">Contact</a>
+    </nav>
+    <button type="button" data-action="support" class="btn-flame mt-6 w-full min-h-[3rem]">Support / Partner</button>
+  </dialog>
+
+  <main id="main">
+    <!-- ============ 2. HERO ============ -->
+    <section id="home" class="hero relative isolate overflow-hidden text-white">
+      <svg class="absolute inset-x-0 bottom-0 w-full h-[26rem] lg:h-[34rem] -z-10" viewBox="0 0 1440 560" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <defs>
+          <radialGradient id="glow"><stop offset="0" stop-color="#F97316" stop-opacity=".6"/><stop offset="1" stop-color="#F97316" stop-opacity="0"/></radialGradient>
+          <linearGradient id="pool" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#F9A15A"/><stop offset=".3" stop-color="#5C8EF0"/><stop offset="1" stop-color="#0B3FB4"/></linearGradient>
+          <symbol id="acacia" viewBox="0 0 60 50"><path d="M28 50 29.500 28 17 17M30.500 50 31 28 44 15M30 30V14" fill="none" stroke="currentColor" stroke-width="2.600"/><path d="M2 17C6 7 20 4 31 5c12-1 24 4 27 11-8 3-18 1-27 2-10 1-20 2-29-1Z" fill="currentColor"/></symbol>
+        </defs>
+        <circle cx="812" cy="262" r="190" fill="url(#glow)"/>
+        <circle cx="812" cy="262" r="46" fill="#FDA85C"/>
+        <path d="M0 290c130-70 250-90 380-34s240 10 360 10 220-70 360-60 220 40 340 10v344H0Z" fill="#17489F"/>
+        <path d="M0 350c160-60 300-40 460-8s260-6 420-22 300 30 560-26v266H0Z" fill="#103A88"/>
+        <path d="M0 408c200-40 400-8 640-4s420-40 800-18v174H0Z" fill="#0A2A68"/>
+        <path d="M0 452c300-24 520 0 760-4s440-22 680-6v118H0Z" fill="#061D4C"/>
+        <g style="color:#041433"><use href="#acacia" x="170" y="336" width="150" height="126"/><use href="#acacia" x="352" y="396" width="66" height="55"/><use href="#acacia" x="1150" y="366" width="104" height="87"/><use href="#acacia" x="1272" y="394" width="60" height="50"/></g>
+        <ellipse cx="720" cy="506" rx="330" ry="38" fill="url(#pool)"/>
+        <g fill="none" stroke="#fff" stroke-width="2"><ellipse class="ring" cx="720" cy="506" rx="316" ry="35"/><ellipse class="ring" cx="720" cy="506" rx="316" ry="35"/><ellipse class="ring" cx="720" cy="506" rx="316" ry="35"/></g>
+      </svg>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 lg:pt-20 pb-56 lg:pb-64">
+        <div class="grid lg:grid-cols-12 gap-12 items-center">
+          <div class="lg:col-span-7">
+            <h1 class="font-extrabold text-[2.4rem] leading-[1.07] sm:text-6xl xl:text-[3.9rem] xl:leading-[1.05] tracking-tight">Building Resilient Communities. Creating Sustainable Futures.</h1>
+            <p class="mt-6 text-lg text-blue-50 leading-relaxed max-w-xl">HORAA Integrated Development and Humanitarian Organization (HIDHO) is a legally registered Ethiopian national civil society organization. We deliver integrated humanitarian response and long-term sustainable development across Ethiopia, putting dignity, local leadership, and accountability first.</p>
+            <div class="mt-9 flex flex-col sm:flex-row gap-3">
+              <a href="#pillars" class="inline-flex justify-center items-center min-h-[3.25rem] px-7 rounded-full bg-white text-navy hover:bg-blue-100 font-bold">Explore Our 5 Pillars</a>
+              <a href="#contact" data-inquiry="partnership" class="btn-flame min-h-[3.25rem] px-7">Partner With Us</a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5">
+            <button type="button" data-doc="certificate" class="cert group block w-full max-w-md mx-auto lg:mr-0 text-left rounded-3xl p-3 bg-white/10 border border-white/25 backdrop-blur-xl shadow-2xl shadow-black/40" aria-label="View ACSO registration certificate, number 8259">
+              <span class="block relative rounded-2xl overflow-hidden bg-white text-navy">
+                <img src="acso-certificate.jpg" alt="ACSO Registration Certificate No. 8259 for HORAA (HIDHO)" draggable="false" class="protect w-full h-60 object-cover object-top" data-fallbacks="acso-certificate.png" data-missing="hero-cert" />
+                <span id="hero-cert" hidden class="block px-6 py-8 text-center">
+                  <i data-lucide="award" class="w-12 h-12 mx-auto text-brand"></i>
+                  <span class="block mt-4 font-display font-extrabold text-xl leading-snug">Legally registered in Ethiopia</span>
+                  <span class="block mt-2 text-sm text-slate-600">Authority for Civil Society Organizations (ACSO)</span>
+                </span>
+              </span>
+              <span class="grid grid-cols-2 gap-3 px-3 pt-5">
+                <span><span class="block text-sm text-blue-100">ACSO Registry No.</span><strong class="block font-display text-3xl mt-0.5">8259</strong></span>
+                <span><span class="block text-sm text-blue-100">Effective date</span><strong class="block font-display text-lg mt-2">30 November 2026</strong></span>
+              </span>
+              <span class="mt-4 mx-3 mb-2 pt-3 border-t border-white/20 flex items-center justify-between text-sm font-semibold"><span class="flex items-center gap-2"><i data-lucide="lock" class="w-4 h-4 text-flame"></i>View only</span><span class="flex items-center gap-2 group-hover:underline underline-offset-4">Enlarge<i data-lucide="maximize-2" class="w-4 h-4"></i></span></span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 3. FIVE STRATEGIC PILLARS ============ -->
+    <section id="pillars" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-28">
+      <div class="max-w-3xl reveal">
+        <h2 class="h2">Five integrated strategic pillars</h2>
+        <p class="lead">Choose a pillar to explore flagship interventions, target groups, and SDG alignment.</p>
+      </div>
+      <div id="pillar-explorer" class="mt-10 lg:mt-14"></div>
+    </section>
+
+    <!-- ============ 4. WHO WE ARE ============ -->
+    <section id="who" class="bg-tint">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-28">
+        <div class="max-w-4xl reveal">
+          <h2 class="h2">Who We Are</h2>
+          <p class="lead">An Ethiopian national NGO dedicated to improving the lives and resilience of vulnerable and crisis-affected communities.</p>
+        </div>
+        <div id="who-tabs" class="mt-9 inline-flex flex-wrap gap-1 p-1.5 rounded-3xl bg-card border border-line" role="tablist" aria-label="Who We Are">
+          <button type="button" role="tab" id="tab-story" aria-controls="panel-story" aria-selected="true" class="tab">Our Story</button>
+          <button type="button" role="tab" id="tab-vision" aria-controls="panel-vision" aria-selected="false" tabindex="-1" class="tab">Vision &amp; Mission</button>
+          <button type="button" role="tab" id="tab-governance" aria-controls="panel-governance" aria-selected="false" tabindex="-1" class="tab">Governance &amp; Team</button>
+          <button type="button" role="tab" id="tab-values" aria-controls="panel-values" aria-selected="false" tabindex="-1" class="tab">Core Values</button>
         </div>
 
-        <div class="space-y-3">
-          <h4 class="text-sm font-bold uppercase tracking-wider text-brand-orange">Quick Links</h4>
-          <ul class="space-y-2 text-sm text-blue-100">
-            <li><a href="#home" class="hover:text-white transition">Home</a></li>
-            <li><a href="#who" class="hover:text-white transition">Who We Are &amp; Governance</a></li>
-            <li><a href="#pillars" class="hover:text-white transition">Five Strategic Pillars</a></li>
-            <li><a href="#transparency" class="hover:text-white transition">Donor Hub &amp; Transparency</a></li>
-            <li><a href="#get-involved" class="hover:text-white transition">Institutional Partnerships</a></li>
+        <div class="mt-8">
+          <div id="panel-story" role="tabpanel" aria-labelledby="tab-story" tabindex="0">
+            <div class="grid lg:grid-cols-12 gap-6">
+              <div class="lg:col-span-7 rounded-3xl bg-card border border-line p-6 sm:p-10">
+                <h3 class="text-2xl sm:text-3xl font-extrabold leading-tight">Built for Modern Humanitarian Action &amp; Sustainable Development</h3>
+                <p class="mt-5 text-muted leading-relaxed text-lg"><strong class="text-ink">HORAA Integrated Development and Humanitarian Organization (HIDHO)</strong> was formally established on 30 November 2026 as an Ethiopian national NGO built from the ground up to bridge urgent humanitarian response with long-term, locally led sustainable development across Ethiopia.</p>
+                <p class="mt-4 text-muted leading-relaxed text-lg">Designed with institutional integrity, modern governance, digital accountability, and community-centered programming at its core, HORAA brings together multidisciplinary technical expertise ready to partner with local communities, government bureaus, UN agencies, and international donors to deliver measurable, lasting resilience.</p>
+              </div>
+              <div class="lg:col-span-5 rounded-3xl bg-navy text-white p-6 sm:p-10 ripple-bg flex flex-col justify-between gap-10">
+                <h3 class="text-2xl sm:text-3xl font-extrabold leading-tight">HORAA Established &amp; Legally Registered</h3>
+                <dl class="divide-y divide-white/20">
+                  <div class="py-3.5"><dt class="text-sm text-blue-100">Date</dt><dd class="font-semibold text-lg">30 November 2026</dd></div>
+                  <div class="py-3.5"><dt class="text-sm text-blue-100">Legal status</dt><dd class="font-semibold text-lg">Ethiopian National CSO</dd></div>
+                  <div class="py-3.5"><dt class="text-sm text-blue-100">Programmatic scope</dt><dd class="font-semibold text-lg">5 Integrated Strategic Pillars</dd></div>
+                  <div class="py-3.5"><dt class="text-sm text-blue-100">Institutional email</dt><dd class="font-semibold text-lg break-all"><a class="hover:underline" href="mailto:info.horaaidho@proton.me">info.horaaidho@proton.me</a></dd></div>
+                </dl>
+              </div>
+            </div>
+            <dl class="mt-6 grid sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-6 pt-4">
+              <div class="flex gap-4"><i data-lucide="clipboard-check" class="w-7 h-7 text-accent shrink-0"></i><div><dt class="font-display font-bold">Accountability</dt><dd class="text-muted mt-1">Transparent stewardship to communities &amp; donors.</dd></div></div>
+              <div class="flex gap-4"><i data-lucide="users" class="w-7 h-7 text-accent shrink-0"></i><div><dt class="font-display font-bold">Inclusion</dt><dd class="text-muted mt-1">Dignity, equity, and leaving no one behind.</dd></div></div>
+              <div class="flex gap-4"><i data-lucide="handshake" class="w-7 h-7 text-accent shrink-0"></i><div><dt class="font-display font-bold">Partnership</dt><dd class="text-muted mt-1">Locally led collaboration for collective impact.</dd></div></div>
+              <div class="flex gap-4"><i data-lucide="sprout" class="w-7 h-7 text-accent shrink-0"></i><div><dt class="font-display font-bold">Sustainability</dt><dd class="text-muted mt-1">Resilient systems built for the long term.</dd></div></div>
+            </dl>
+          </div>
+
+          <div id="panel-vision" role="tabpanel" aria-labelledby="tab-vision" tabindex="0" hidden>
+            <div class="grid lg:grid-cols-2 gap-6">
+              <div class="rounded-3xl bg-brand text-white p-7 sm:p-12 ripple-bg"><h3 class="text-lg font-bold text-blue-100">Our Vision</h3><p class="mt-5 font-display font-bold text-2xl sm:text-3xl leading-snug">Empowered people, resilient communities, and sustainable futures where every individual lives with dignity, opportunity, and security.</p></div>
+              <div class="rounded-3xl bg-card border border-line p-7 sm:p-12"><h3 class="text-lg font-bold text-warm">Our Mission</h3><p class="mt-5 font-display font-semibold text-xl sm:text-2xl leading-snug">To design and deliver integrated, community-driven humanitarian and development solutions across climate resilience, youth economic empowerment, health and nutrition, inclusive education, and social protection, leaving no one behind.</p></div>
+            </div>
+          </div>
+
+          <div id="panel-governance" role="tabpanel" aria-labelledby="tab-governance" tabindex="0" hidden>
+            <div class="rounded-3xl bg-card border border-line p-6 sm:p-10">
+              <h3 class="text-2xl sm:text-3xl font-extrabold">Governance &amp; Management Structure</h3>
+              <p class="mt-4 text-muted leading-relaxed max-w-4xl">HORAA is led by a Board of Directors which provides strategic and higher-level support and leadership, enabling the organization to attain its vision. The management of the organization is headed by the Executive Director, who follows the day-to-day program and project activities and administrative matters, with qualified technical staff in various disciplines.</p>
+              <div class="mt-8 grid lg:grid-cols-2 gap-8 lg:gap-12">
+                <div class="border-t-4 border-brand pt-5"><h4 class="text-xl font-bold">Board of Directors</h4><p class="mt-1 font-semibold text-accent">Strategic oversight guided by inclusive leadership.</p><p class="mt-3 text-muted leading-relaxed">The Board provides strategic direction and oversight of organizational performance, financial stewardship, risk management, regulatory compliance, accountability, and institutional sustainability. It meets quarterly to review organizational progress, assess strategic priorities, and guide key governance decisions.</p></div>
+                <div class="border-t-4 border-flame pt-5"><h4 class="text-xl font-bold">Executive Leadership</h4><p class="mt-1 font-semibold text-warm">Turning strategy into action through collaborative leadership.</p><p class="mt-3 text-muted leading-relaxed">Led by the Executive Director, the leadership team translates the Board’s priorities into effective implementation and measurable results. It oversees programs, financial and operational management, human resources, partnerships, compliance, digital transformation, and institutional development.</p></div>
+              </div>
+            </div>
+            <h3 class="mt-12 text-2xl font-extrabold">Board of Directors</h3>
+            <ul id="team-board" class="mt-5 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4"></ul>
+            <h3 class="mt-12 text-2xl font-extrabold">Executive Leadership &amp; Staff</h3>
+            <ul id="team-exec" class="mt-5 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4"></ul>
+          </div>
+
+          <div id="panel-values" role="tabpanel" aria-labelledby="tab-values" tabindex="0" hidden>
+            <dl class="rounded-3xl bg-card border border-line divide-y divide-line px-6 sm:px-10">
+              <div class="value"><dt><i data-lucide="handshake" class="w-7 h-7" style="color:#4F7FE8"></i>Integrity</dt><dd>Upholding the highest ethical standards, honesty, and transparency in every partnership and resource entrusted to us.</dd></div>
+              <div class="value"><dt><i data-lucide="heart-handshake" class="w-7 h-7" style="color:#F97316"></i>Compassion</dt><dd>Responding to human need with empathy, dignity, and respect for vulnerable and crisis-affected communities.</dd></div>
+              <div class="value"><dt><i data-lucide="users" class="w-7 h-7" style="color:#5BA03B"></i>Empowerment</dt><dd>Strengthening local capacity, youth agency, and community leadership so people shape their own sustainable futures.</dd></div>
+              <div class="value"><dt><i data-lucide="clipboard-check" class="w-7 h-7" style="color:#8C6BBA"></i>Accountability</dt><dd>Remaining answerable to affected populations, ACSO regulations, and institutional donors through rigorous MEAL and safeguarding.</dd></div>
+              <div class="value"><dt><i data-lucide="target" class="w-7 h-7" style="color:#159A8F"></i>Impact</dt><dd>Focusing on evidence-based, measurable, and lasting improvements in community resilience and well-being.</dd></div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 5. TRANSPARENCY ============ -->
+    <section id="transparency" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-28">
+      <div class="grid lg:grid-cols-12 gap-10 lg:gap-16">
+        <div class="lg:col-span-4 reveal"><div class="lg:sticky lg:top-32">
+          <h2 class="h2">Transparency &amp; Institutional Frameworks</h2>
+          <p class="lead">Review our legal registration profile, governance standards, safeguarding frameworks, and strategic priorities designed for institutional donor due diligence.</p>
+        </div></div>
+        <ul id="doc-list" class="lg:col-span-8 border-t border-line"></ul>
+      </div>
+    </section>
+
+    <!-- ============ 6. GET INVOLVED ============ -->
+    <section id="get-involved" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 lg:pb-28">
+      <div class="rounded-[2rem] bg-navy text-white p-6 sm:p-12 lg:p-16 ripple-bg">
+        <div class="grid lg:grid-cols-12 gap-10 lg:gap-16">
+          <div class="lg:col-span-7">
+            <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.08]">Get Involved</h2>
+            <p class="mt-5 text-lg text-blue-50 leading-relaxed">Partner with HORAA (HIDHO) to co-design and deliver locally led humanitarian response and sustainable development across Ethiopia.</p>
+            <ul class="mt-7 space-y-3.5">
+              <li class="flex gap-3"><i data-lucide="circle-check" class="w-6 h-6 text-flame shrink-0"></i>Localization-aligned sub-granting &amp; consortium leadership</li>
+              <li class="flex gap-3"><i data-lucide="circle-check" class="w-6 h-6 text-flame shrink-0"></i>Transparent financial controls &amp; M&amp;E reporting standards</li>
+              <li class="flex gap-3"><i data-lucide="circle-check" class="w-6 h-6 text-flame shrink-0"></i>Zero-tolerance Safeguarding &amp; PSEA compliance</li>
+            </ul>
+          </div>
+          <div id="engage" class="lg:col-span-5 flex flex-col gap-3">
+            <button type="button" data-type="partnership" class="engage"><i data-lucide="handshake" class="w-7 h-7 text-flame shrink-0"></i><span><strong>Strategic partnerships</strong>For UN agencies, INGOs and bilateral donors</span></button>
+            <button type="button" data-type="careers" class="engage"><i data-lucide="briefcase" class="w-7 h-7 text-flame shrink-0"></i><span><strong>Careers &amp; volunteering</strong>Offer your skills and time</span></button>
+            <button type="button" data-type="feedback" class="engage"><i data-lucide="shield-check" class="w-7 h-7 text-flame shrink-0"></i><span><strong>Feedback &amp; safeguarding</strong>Share feedback or report a concern</span></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 7. CONTACT ============ -->
+    <section id="contact" class="bg-tint">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-28 grid lg:grid-cols-12 gap-10 lg:gap-16">
+        <div class="lg:col-span-5 min-w-0">
+          <h2 class="h2">Contact Us</h2>
+          <p class="lead">Connect with HORAA (HIDHO) for institutional partnerships, program inquiries, or media.</p>
+          <ul class="mt-8 space-y-5">
+            <li class="flex gap-4"><i data-lucide="map-pin" class="w-6 h-6 text-accent shrink-0 mt-0.5"></i><div><h3 class="font-bold">Head Office</h3><p class="text-muted">Adama, Ethiopia</p></div></li>
+            <li class="flex gap-4"><i data-lucide="phone" class="w-6 h-6 text-accent shrink-0 mt-0.5"></i><div><h3 class="font-bold">Phone Numbers</h3><a class="block py-1 text-accent font-semibold hover:underline" href="tel:+251915809002">+251 91 580 9002</a><a class="block py-1 text-accent font-semibold hover:underline" href="tel:+251910258512">+251 91 025 8512</a></div></li>
+            <li class="flex gap-4"><i data-lucide="mail" class="w-6 h-6 text-accent shrink-0 mt-0.5"></i><div class="min-w-0"><h3 class="font-bold">Official Institutional Email</h3><a class="block py-1 text-accent font-semibold hover:underline break-all" href="mailto:info.horaaidho@proton.me">info.horaaidho@proton.me</a></div></li>
+            <li class="flex gap-4"><i data-lucide="badge-check" class="w-6 h-6 text-accent shrink-0 mt-0.5"></i><div><h3 class="font-bold">Legal Registration</h3><p class="text-muted">ACSO Registry No. 8259</p></div></li>
           </ul>
+          <div class="mt-8 rounded-2xl bg-card border border-line p-6">
+            <h3 class="font-bold flex gap-3"><i data-lucide="lock" class="w-5 h-5 text-warm shrink-0 mt-0.5"></i>Feedback &amp; Safeguarding (AAP) Channel</h3>
+            <p class="mt-3 text-muted leading-relaxed">HORAA maintains a strict zero-tolerance policy toward sexual exploitation, abuse, harassment (PSEA), and fraud. Community members, partners, and staff can report concerns by selecting “Safeguarding / Feedback” in the form, by phone, or by email.</p>
+          </div>
         </div>
-
-        <div class="space-y-3">
-          <h4 class="text-sm font-bold uppercase tracking-wider text-brand-orange">Core Values</h4>
-          <ul class="space-y-2 text-sm text-blue-100">
-            <li>Integrity &amp; Transparency</li>
-            <li>Compassion &amp; Dignity</li>
-            <li>Community Empowerment</li>
-            <li>Accountability to Affected People</li>
-            <li>Measurable Impact</li>
-          </ul>
-        </div>
-
-        <div class="space-y-3">
-          <h4 class="text-sm font-bold uppercase tracking-wider text-brand-orange">Head Office</h4>
-          <p class="text-sm text-blue-100 flex items-center gap-2">
-            <i data-lucide="map-pin" class="w-4 h-4 text-brand-orange shrink-0"></i>
-            Adama, Ethiopia
-          </p>
-          <p class="text-sm text-blue-100 flex items-center gap-2">
-            <i data-lucide="phone" class="w-4 h-4 text-brand-orange shrink-0"></i>
-            <a href="tel:+251915809002" class="hover:underline">+251 91 580 9002</a>
-          </p>
-          <p class="text-sm text-blue-100 flex items-center gap-2">
-            <i data-lucide="phone" class="w-4 h-4 text-brand-orange shrink-0"></i>
-            <a href="tel:+251910258512" class="hover:underline">+251 91 025 8512</a>
-          </p>
-          <p class="text-sm text-blue-100 flex items-center gap-2">
-            <i data-lucide="mail" class="w-4 h-4 text-brand-orange shrink-0"></i>
-            <a href="mailto:info.horaaidho@proton.me" class="hover:underline break-all">info.horaaidho@proton.me</a>
-          </p>
+        <div class="lg:col-span-7 min-w-0">
+          <div id="form-banner" class="hidden rounded-3xl bg-card border border-accent p-6 sm:p-8" role="status" tabindex="-1"></div>
+          <form id="contact-form" novalidate class="rounded-3xl bg-card border border-line p-5 sm:p-8" data-anchor>
+            <div class="grid sm:grid-cols-2 gap-5">
+              <div class="sm:col-span-2">
+                <label for="f-type" class="label">Inquiry type</label>
+                <select id="f-type" name="type" class="field">
+                  <option value="partnership">Partnership</option>
+                  <option value="general">General Inquiry</option>
+                  <option value="feedback">Safeguarding / Feedback</option>
+                  <option value="careers">Careers / Volunteering</option>
+                  <option value="support">Support / Donation</option>
+                </select>
+                <p id="type-hint" class="mt-2 text-sm text-muted"></p>
+              </div>
+              <div>
+                <label for="f-name" class="label">Full name <span class="opt hidden">(optional)</span></label>
+                <input id="f-name" name="name" type="text" autocomplete="name" class="field" aria-describedby="e-name" />
+                <p id="e-name" class="err"></p>
+              </div>
+              <div>
+                <label for="f-org" class="label">Organization or kebele <span class="font-normal text-muted">(optional)</span></label>
+                <input id="f-org" name="organization" type="text" autocomplete="organization" class="field" />
+              </div>
+              <div>
+                <label for="f-email" class="label">Email <span class="opt hidden">(optional)</span></label>
+                <input id="f-email" name="email" type="email" autocomplete="email" placeholder="name@example.org" class="field" aria-describedby="e-email" />
+                <p id="e-email" class="err"></p>
+              </div>
+              <div>
+                <label for="f-phone" class="label">Phone <span class="font-normal text-muted">(optional)</span></label>
+                <input id="f-phone" name="phone" type="tel" autocomplete="tel" placeholder="+251 9..." class="field" aria-describedby="e-phone" />
+                <p id="e-phone" class="err"></p>
+              </div>
+              <div class="sm:col-span-2">
+                <label for="f-message" class="label">Message</label>
+                <textarea id="f-message" name="message" rows="5" maxlength="1500" class="field" aria-describedby="e-message"></textarea>
+                <div class="flex justify-between gap-4"><p id="e-message" class="err"></p><p class="mt-1.5 ml-auto text-sm text-muted tabular-nums shrink-0"><span id="count">0</span>/1500</p></div>
+              </div>
+              <div class="sm:col-span-2">
+                <label class="flex items-start gap-3 py-1"><input id="f-consent" name="consent" type="checkbox" class="mt-0.5 w-5 h-5 accent-blue-700 shrink-0" aria-describedby="e-consent" /><span class="text-sm leading-relaxed">HORAA (HIDHO) may use these details to reply to me. They will not be shared for marketing.</span></label>
+                <p id="e-consent" class="err"></p>
+              </div>
+            </div>
+            <button type="submit" class="mt-5 w-full sm:w-auto min-h-[3rem] px-7 rounded-full bg-brand hover:bg-navy text-white font-semibold disabled:opacity-60">Submit Inquiry</button>
+          </form>
         </div>
       </div>
+    </section>
+  </main>
 
-      <div class="pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-blue-200">
-        <p>&copy; 2026 HORAA Integrated Development &amp; Humanitarian Organization (HIDHO). All rights reserved.</p>
-        <p>ACSO Registry Number: 8259 | Adama, Ethiopia</p>
+  <!-- ============ 8. FOOTER ============ -->
+  <footer class="bg-[#061D4C] text-blue-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-8">
+      <div class="pb-12 border-b border-white/15 flex flex-col lg:flex-row lg:items-end justify-between gap-8">
+        <div><p class="font-display font-extrabold text-white text-3xl sm:text-5xl tracking-tight leading-[1.1]">Together for People.<br>Together for Change.</p><p class="mt-4">Empowered People. Resilient Communities. Sustainable Futures.</p></div>
+        <div class="shrink-0"><svg class="h-11 w-auto" viewBox="0 0 260 66" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="HORAA Footer Logo">
+          <path d="M8 8H16.5V21.5H29.5V8H38V42H29.5V28.5H16.5V42H8V8Z" fill="#FFFFFF"/>
+          <circle cx="64" cy="25" r="16" stroke="#FFFFFF" stroke-width="5.5" fill="none"/>
+          <circle cx="64" cy="17.5" r="3.2" fill="#F97316"/>
+          <path d="M55.5 20.5C58.5 23 61.2 24.5 64 24.5C66.8 24.5 69.5 23 72.5 20.5C71.5 24 69 27.5 66.8 29.5L69.5 36.5L64 32.5L58.5 36.5L61.2 29.5C59 27.5 56.5 24 55.5 20.5Z" fill="#F97316"/>
+          <path d="M90 8H105.5C113.2 8 118 12.2 118 18.8C118 23.6 115.2 27.2 110.8 28.6L119 42H109.5L102.4 29.8H98.5V42H90V8ZM98.5 14.8V23.2H104.8C107.8 23.2 109.5 21.5 109.5 19C109.5 16.4 107.8 14.8 104.8 14.8H98.5Z" fill="#FFFFFF"/>
+          <path d="M135.5 8H144.8L157.5 42H148.4L145.9 34.8H134.1L131.6 42H122.8L135.5 8ZM143.6 28.2L140 17.5L136.4 28.2H143.6Z" fill="#FFFFFF"/>
+          <path d="M172.5 8H181.8L194.5 42H185.4L182.9 34.8H171.1L168.6 42H159.8L172.5 8ZM180.6 28.2L177 17.5L173.4 28.2H180.6Z" fill="#FFFFFF"/>
+          <text x="8" y="54" fill="#BFDBFE" font-family="Inter, sans-serif" font-size="9.5" font-weight="600">Integrated Development &amp;</text>
+          <text x="8" y="64" fill="#BFDBFE" font-family="Inter, sans-serif" font-size="9.5" font-weight="600">Humanitarian Organization</text>
+        </svg></div>
       </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-12 gap-10 pt-12">
+        <div class="lg:col-span-4"><h2 class="font-bold text-white">Legal Credentials</h2><p class="mt-3 leading-relaxed">HORAA Integrated Development and Humanitarian Organization (HIDHO) is registered with the Authority for Civil Society Organizations (ACSO), Federal Democratic Republic of Ethiopia.</p><p class="mt-3">ACSO Registry No. 8259</p></div>
+        <nav class="lg:col-span-2" aria-label="Footer"><h2 class="font-bold text-white">Quick Links</h2><ul class="mt-2">
+          <li><a class="foot" href="#pillars">Strategic Pillars</a></li><li><a class="foot" href="#who">Who We Are</a></li><li><a class="foot" href="#transparency">Transparency</a></li><li><a class="foot" href="#get-involved">Get Involved</a></li></ul></nav>
+        <div class="lg:col-span-2"><h2 class="font-bold text-white">Head Office</h2><p class="mt-3">Adama, Ethiopia</p><a class="foot" href="tel:+251915809002">+251 91 580 9002</a><br><a class="foot" href="tel:+251910258512">+251 91 025 8512</a></div>
+        <div class="lg:col-span-4"><h2 class="font-bold text-white"><label for="n-email">Get our newsletter</label></h2>
+          <form id="newsletter" novalidate class="mt-3"><div class="flex flex-col sm:flex-row gap-2"><input id="n-email" type="email" autocomplete="email" placeholder="name@example.org" class="field !bg-white !text-slate-900 placeholder:!text-slate-600" aria-describedby="n-msg" /><button type="submit" class="btn-flame min-h-[3rem] px-6">Subscribe</button></div><p id="n-msg" class="mt-2 text-sm min-h-[1.25rem]" role="status"></p></form></div>
+      </div>
+      <p class="mt-10 pt-6 border-t border-white/15 text-sm">&copy; <span id="year">2026</span> HORAA Integrated Development &amp; Humanitarian Organization (HIDHO), horaaidho.dpdns.org. All rights reserved.</p>
     </div>
   </footer>
 
-  <!-- ==================== PILLAR DETAIL MODAL ==================== -->
-  <div id="pillar-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-pillar-title">
-    <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200">
-      <div id="modal-pillar-header" class="p-6 text-white flex items-start justify-between gap-4">
-        <div>
-          <span id="modal-pillar-num" class="inline-block text-xs font-bold uppercase tracking-wider bg-white/20 px-2.5 py-1 rounded-full mb-2"></span>
-          <h3 id="modal-pillar-title" class="text-xl font-bold leading-snug"></h3>
-        </div>
-        <button type="button" onclick="closePillarModal()" class="p-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-white transition" aria-label="Close modal">
-          <i data-lucide="x" class="w-5 h-5"></i>
-        </button>
+  <dialog id="modal" aria-labelledby="modal-title" class="m-auto w-[min(44rem,calc(100vw-1.5rem))] max-h-[90dvh] overflow-hidden rounded-3xl bg-card text-ink p-0 shadow-2xl">
+    <div class="flex flex-col max-h-[90dvh]">
+      <div class="flex items-start justify-between gap-4 p-5 sm:px-8 sm:pt-7 border-b border-line">
+        <div><h2 id="modal-title" class="text-xl sm:text-2xl font-extrabold leading-snug"></h2><p id="modal-sub" class="mt-1.5 text-sm text-muted"></p></div>
+        <button type="button" data-close class="w-11 h-11 -mt-1 -mr-1 grid place-items-center rounded-lg hover:bg-tint shrink-0" aria-label="Close"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
-      <div class="p-6 space-y-5">
-        <p id="modal-pillar-desc" class="text-sm sm:text-base text-slate-700 leading-relaxed"></p>
-
-        <div id="modal-pillar-subtracks-wrapper" class="hidden space-y-2.5">
-          <h4 class="text-xs font-bold uppercase tracking-wider text-brand-blue">Core Focus Sub-Tracks</h4>
-          <div id="modal-pillar-subtracks" class="grid sm:grid-cols-2 gap-3"></div>
-        </div>
-
-        <div class="space-y-2">
-          <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500">Flagship Interventions</h4>
-          <ul id="modal-pillar-interventions" class="space-y-2 text-sm text-slate-700"></ul>
-        </div>
-
-        <div class="grid sm:grid-cols-2 gap-3 pt-2">
-          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
-            <h5 class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Target Groups</h5>
-            <p id="modal-pillar-targets" class="text-xs sm:text-sm text-slate-700 font-medium"></p>
-          </div>
-          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
-            <h5 class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">SDG Alignment</h5>
-            <p id="modal-pillar-sdgs" class="text-xs sm:text-sm text-slate-700 font-medium"></p>
-          </div>
-        </div>
-
-        <div class="flex flex-wrap items-center justify-end gap-3 pt-3 border-t border-slate-100">
-          <button type="button" onclick="closePillarModal()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold transition">Close</button>
-          <a href="#contact" onclick="closePillarModal(); preselectInquiry('Partnership');" class="px-5 py-2 rounded-xl bg-brand-orange hover:bg-brand-orangeHover text-white text-sm font-semibold transition inline-flex items-center gap-1.5">
-            <span>Partner on This Pillar</span>
-            <i data-lucide="arrow-right" class="w-4 h-4"></i>
-          </a>
-        </div>
-      </div>
+      <div id="modal-body" class="overflow-y-auto p-5 sm:px-8 sm:py-7"></div>
     </div>
-  </div>
+  </dialog>
 
-  <!-- ==================== VIEW-ONLY ACSO CERTIFICATE LIGHTBOX ==================== -->
-  <div id="doc-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/75 modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="doc-modal-title" oncontextmenu="return false;">
-    <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[92vh] overflow-y-auto shadow-2xl border border-slate-200 no-download-media">
-      <div class="bg-brand-navy text-white px-6 py-4 flex items-center justify-between">
-        <div class="flex items-center gap-2">
-          <i data-lucide="shield-check" class="w-5 h-5 text-brand-orange"></i>
-          <h3 id="doc-modal-title" class="font-bold text-base">ACSO Registration Profile (No. 8259)</h3>
-        </div>
-        <button type="button" onclick="closeDocModal()" class="p-1 rounded-lg hover:bg-white/15" aria-label="Close certificate preview">
-          <i data-lucide="x" class="w-5 h-5"></i>
-        </button>
-      </div>
-      <div class="p-6 space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold text-slate-500">
-          <span class="px-2.5 py-1 rounded-full bg-blue-50 text-brand-blue">Governance &amp; Legal • 2026</span>
-          <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200">
-            <i data-lucide="lock" class="w-3 h-3"></i>
-            View Only • Non-Downloadable
-          </span>
-        </div>
+  <noscript><p style="padding:1rem;text-align:center">This site needs JavaScript. You can reach HORAA (HIDHO) at info.horaaidho@proton.me or +251 91 580 9002.</p></noscript>
 
-        <!-- Protected Certificate Picture Container -->
-        <div class="relative rounded-xl border-2 border-brand-navy/20 bg-slate-100 overflow-hidden select-none" oncontextmenu="return false;" draggable="false">
-          <!-- Transparent anti-save shield -->
-          <div class="absolute inset-0 z-20 bg-transparent" oncontextmenu="return false;"></div>
-          <!-- Subtle View-Only Watermark -->
-          <div class="pointer-events-none absolute inset-0 z-10 flex items-center justify-center opacity-15 -rotate-12">
-            <span class="text-2xl sm:text-4xl font-extrabold tracking-widest text-brand-navy uppercase bg-white/40 px-4 py-1 rounded-lg">VIEW ONLY • ACSO 8259</span>
-          </div>
-
-          <!-- Real Certificate Image (loads ./acso-certificate.jpg or ./acso-certificate.png automatically) -->
-          <img
-            id="acso-modal-img"
-            src="./acso-certificate.jpg"
-            alt="ACSO Registration Certificate No. 8259 for HORAA (HIDHO)"
-            draggable="false"
-            oncontextmenu="return false;"
-            onerror="handleAcsoImgError(this, 'acso-modal-fallback')"
-            class="w-full max-h-[60vh] object-contain mx-auto pointer-events-none select-none bg-white"
-          />
-
-          <!-- Fallback Verification Card (shown only if acso-certificate.jpg/.png is not yet uploaded) -->
-          <div id="acso-modal-fallback" class="hidden bg-gradient-to-br from-blue-50 via-white to-amber-50/40 p-5">
-            <div class="relative z-0 border border-dashed border-brand-blue/40 rounded-lg p-5 text-center space-y-3 bg-white/85">
-              <div class="w-12 h-12 rounded-full bg-brand-blue text-white flex items-center justify-center mx-auto shadow-sm">
-                <i data-lucide="award" class="w-6 h-6"></i>
-              </div>
-              <p class="text-[11px] font-bold uppercase tracking-widest text-brand-orange">Authority for Civil Society Organizations (ACSO)</p>
-              <h4 class="text-lg font-extrabold text-brand-navy leading-snug">Certificate of Legal Registration</h4>
-              <p class="text-xs text-slate-600 max-w-md mx-auto">
-                This certifies that <strong>HORAA Integrated Development and Humanitarian Organization (HIDHO)</strong> is legally registered as a Civil Society Organization in the Federal Democratic Republic of Ethiopia.
-              </p>
-              <div class="grid grid-cols-2 gap-3 pt-2 max-w-sm mx-auto text-left text-xs">
-                <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200">
-                  <span class="block text-[10px] uppercase font-bold text-slate-500">Registry Number</span>
-                  <span class="text-sm font-extrabold text-brand-blue">8259</span>
-                </div>
-                <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200">
-                  <span class="block text-[10px] uppercase font-bold text-slate-500">Effective Date</span>
-                  <span class="text-sm font-extrabold text-brand-navy">30/11/2026</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <p class="text-xs text-slate-500 text-center">
-          This ACSO Registration Profile picture is protected for on-screen verification only and cannot be downloaded.
-        </p>
-
-        <div class="flex justify-end pt-1">
-          <button type="button" onclick="closeDocModal()" class="px-5 py-2 rounded-xl bg-brand-navy text-white text-sm font-semibold hover:bg-brand-blue transition">Close</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ==================== TEAM MEMBER PROFILE MODAL ==================== -->
-  <div id="team-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/70 modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="team-modal-name" oncontextmenu="return false;">
-    <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden no-download-media">
-      <div id="team-modal-bar" class="h-2 w-full bg-gradient-to-r from-brand-blue to-brand-navy"></div>
-      <div class="relative aspect-[4/4.2] w-full bg-slate-100 overflow-hidden flex items-center justify-center">
-        <img
-          id="team-modal-img"
-          src=""
-          alt=""
-          draggable="false"
-          oncontextmenu="return false;"
-          class="w-full h-full object-cover object-top"
-        />
-        <div id="team-modal-fallback" class="hidden w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-brand-navy to-brand-blue text-white p-6 text-center">
-          <div id="team-modal-initials" class="w-24 h-24 rounded-3xl bg-white/15 border border-white/25 flex items-center justify-center text-3xl font-extrabold tracking-wide shadow-md"></div>
-          <p class="mt-3 text-xs text-blue-100">Portrait displays automatically when hosted with your image files.</p>
-        </div>
-        <button type="button" onclick="closeTeamModal()" class="absolute top-3 right-3 p-2 rounded-full bg-slate-900/60 hover:bg-slate-900/80 text-white transition" aria-label="Close profile">
-          <i data-lucide="x" class="w-4 h-4"></i>
-        </button>
-      </div>
-      <div class="p-6 text-center space-y-2">
-        <span id="team-modal-category" class="inline-block px-3 py-1 rounded-full bg-slate-100 text-[11px] font-bold uppercase tracking-wider text-slate-600"></span>
-        <h3 id="team-modal-name" class="text-xl font-extrabold text-brand-navy"></h3>
-        <p id="team-modal-role" class="text-sm font-bold text-brand-blue"></p>
-        <div class="pt-4">
-          <button type="button" onclick="closeTeamModal()" class="px-5 py-2.5 rounded-xl bg-brand-navy hover:bg-brand-blue text-white text-sm font-semibold transition">
-            Close Profile
-          </button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ==================== JAVASCRIPT INTERACTIVITY ==================== -->
+  <!-- Reusable component classes, kept as Tailwind so they follow the config above -->
+  <style type="text/tailwindcss">
+    @layer components {
+      .h2 { @apply text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-[1.1]; }
+      .lead { @apply mt-4 text-lg text-muted leading-relaxed; }
+      .nav-link { @apply px-2 text-sm min-[1400px]:px-3.5 min-[1400px]:text-[0.95rem] py-2.5 rounded-full font-medium whitespace-nowrap hover:bg-tint hover:text-accent; }
+      .nav-link[aria-current] { @apply text-accent font-semibold bg-tint; }
+      .drawer-link { @apply py-3.5 border-b border-line text-lg font-medium hover:text-accent; }
+      .tab { @apply px-4 sm:px-5 py-2.5 min-h-[2.75rem] rounded-full font-semibold text-muted whitespace-nowrap hover:text-accent; }
+      .tab[aria-selected="true"] { @apply bg-brand text-white; }
+      .chip { @apply min-h-[2.75rem] px-4 rounded-full border border-line bg-card text-sm font-semibold hover:border-accent; }
+      .chip[aria-pressed="true"] { @apply bg-brand border-brand text-white; }
+      .engage { @apply flex gap-4 items-center text-left p-5 rounded-2xl border border-white/20 bg-white/10 text-blue-100 transition-colors hover:bg-white/20; }
+      .engage strong { @apply block font-display text-lg text-white; }
+      .value { @apply py-7 grid sm:grid-cols-[15rem_1fr] gap-3 sm:gap-8 items-center; }
+      .value dt { @apply font-display font-extrabold text-2xl flex items-center gap-4; }
+      .value dd { @apply text-muted leading-relaxed text-lg; }
+      .label { @apply block mb-1.5 font-semibold text-sm; }
+      .opt { @apply font-normal text-muted; }
+      .err { @apply mt-1.5 text-sm font-medium text-danger empty:hidden; }
+      .foot { @apply inline-block py-1.5 hover:text-white hover:underline underline-offset-4; }
+      .tag { @apply inline-flex items-center px-3 py-1.5 rounded-full bg-tint text-sm font-medium; }
+      .btn { @apply inline-flex justify-center items-center min-h-[2.75rem] px-6 rounded-full bg-brand hover:bg-navy text-white font-semibold; }
+      .btn-flame { @apply inline-flex justify-center items-center rounded-full bg-flame hover:bg-orange-400 text-[#061D4C] font-bold; }
+      .btn-quiet { @apply inline-flex justify-center items-center min-h-[2.75rem] px-5 rounded-full border border-line hover:border-accent hover:text-accent font-semibold text-sm; }
+      .btn-flame.hidden { display: none; }
+      @media (min-width: 640px) { .btn-flame.sm\:inline-flex { display: inline-flex; } }
+    }
+  </style>
   <script>
-    function refreshIcons() {
-      if (window.lucide && typeof window.lucide.createIcons === 'function') {
-        window.lucide.createIcons();
-      }
-    }
+  'use strict';
+  /* =====================================================================
+     1. SITE SETTINGS: the parts your team will edit
+     ===================================================================== */
+  const CONFIG = {
+    email: 'info.horaaidho@proton.me',
+    /* Paste a form service URL here (for example Formspree or a Cloudflare
+       Worker) and messages are sent directly. While it is empty, the form
+       opens the visitor's own email app with the message already written. */
+    formEndpoint: ''
+  };
 
-    function handleAcsoImgError(imgEl, fallbackId) {
-      if (!imgEl.dataset.triedPng) {
-        imgEl.dataset.triedPng = '1';
-        imgEl.src = './acso-certificate.png';
-      } else {
-        imgEl.onerror = null;
-        imgEl.classList.add('hidden');
-        const fallbackEl = document.getElementById(fallbackId);
-        if (fallbackEl) fallbackEl.classList.remove('hidden');
-      }
-    }
+  const PILLARS = [
+    { color: '#3E7327', icon: 'sprout',
+      title: 'Climate-Smart Agribusiness, Resilient Food Systems & Circular Economies',
+      desc: 'Promoting climate-smart agriculture, resilient food systems and circular solutions for sustainable livelihoods and environmental stewardship.',
+      work: ['Drought-tolerant crop value chains and regenerative farming demonstrations', 'Community seed banks, small-scale irrigation, and post-harvest loss reduction', 'Circular waste-to-value and green agribusiness cooperative incubation'],
+      groups: 'Smallholder farmers, pastoralist/agro-pastoralist households, women-led cooperatives',
+      sdgs: ['SDG 1: No Poverty', 'SDG 2: Zero Hunger', 'SDG 12: Responsible Consumption', 'SDG 13: Climate Action'] },
+    { color: '#B05A06', icon: 'lightbulb',
+      title: 'Youth Economic Empowerment, Green Skills, Innovation & Digital Entrepreneurship',
+      desc: 'Empowering youth with skills, innovation and digital solutions to create green jobs, promote entrepreneurship and drive inclusive economic growth.',
+      work: ['Market-driven TVET, green enterprise training, and youth startup mentorship', 'Digital literacy, freelancing, and tech-enabled micro-enterprise hubs across Ethiopia', 'Financial inclusion, VSLA linkages, and youth-led green job creation'],
+      groups: 'Unemployed youth (ages 15–29), young women entrepreneurs, recent graduates',
+      sdgs: ['SDG 8: Decent Work & Economic Growth', 'SDG 9: Industry, Innovation & Infrastructure'] },
+    { color: '#004A99', icon: 'heart-pulse',
+      title: 'Integrated Health Resilience, Emergency Nutrition, Humanitarian Action & Safe WASH Systems',
+      desc: 'Strengthening health systems, providing emergency assistance, improving nutrition and ensuring safe WASH services for resilient and healthy communities.',
+      tracks: [
+        ['Sexual & Reproductive Health and Rights (SRHR) & Youth Empowerment', 'Adolescent & youth-friendly SRHR services, comprehensive sexuality education, family planning access, and youth leadership & agency.'],
+        ['Maternal, Newborn, and Child Health (MNCH) & Nutrition', 'Antenatal/postnatal care strengthening, skilled birth attendance support, IMAM/CMAM acute malnutrition management, infant and young child feeding (IYCF), and micronutrient supplementation.'],
+        ['Emergency Humanitarian Action & Safe WASH Systems', 'Rapid emergency relief, solar-powered rural water supply rehabilitation, and community hygiene promotion.']],
+      groups: 'Adolescents & youth, pregnant & lactating women, newborns & children under 5, crisis-affected populations & IDPs across Ethiopia',
+      sdgs: ['SDG 3: Good Health & Well-being', 'SDG 5: Gender Equality', 'SDG 6: Clean Water & Sanitation'] },
+    { color: '#6A4C93', icon: 'book-open',
+      title: 'Inclusive Education, Skills Development, Digital Learning & Safe Learning Systems',
+      desc: 'Expanding access to quality education and skills development through digital learning and safe, inclusive learning environments for all.',
+      work: ['Education in Emergencies (EiE) and accelerated learning for out-of-school children', 'Digital learning labs, teacher capacity building, and inclusive classroom upgrades', 'Safe school WASH and menstrual hygiene management (MHM) support'],
+      groups: 'School-aged children, adolescent girls, children with disabilities, teachers',
+      sdgs: ['SDG 4: Quality Education', 'SDG 10: Reduced Inequalities'] },
+    { color: '#0F766E', icon: 'shield',
+      title: 'Protection, Gender Equality, Safeguarding & Social Inclusion (GESI)',
+      desc: 'Promoting protection, gender equality and social inclusion ensuring dignity, rights and opportunities for all, leaving no one behind.',
+      work: ['Community-based protection, GBV prevention, and survivor-centered referral pathways', 'Disability inclusion, women leadership forums, and social cohesion dialogues', 'Institutional PSEA training and Accountability to Affected Populations (AAP)'],
+      groups: 'Women and girls, persons with disabilities, marginalized and vulnerable groups',
+      sdgs: ['SDG 5: Gender Equality', 'SDG 10: Reduced Inequalities', 'SDG 16: Peace, Justice & Strong Institutions'] }
+  ];
 
-    // ---------- 1. STRATEGIC PILLARS DATA ----------
-    const pillarsData = [
-      {
-        num: '01',
-        title: 'Climate-Smart Agribusiness, Resilient Food Systems & Circular Economies',
-        desc: 'Promoting climate-smart agriculture, resilient food systems and circular solutions for sustainable livelihoods and environmental stewardship.',
-        color: '#4D8B31',
-        bg: '#F2F8EE',
-        icon: 'sprout',
-        interventions: [
-          'Drought-tolerant crop value chains and regenerative farming demonstrations',
-          'Community seed banks, small-scale irrigation, and post-harvest loss reduction',
-          'Circular waste-to-value and green agribusiness cooperative incubation'
-        ],
-        targets: 'Smallholder farmers, pastoralist/agro-pastoralist households, women-led cooperatives',
-        sdgs: 'SDG 1 (No Poverty), SDG 2 (Zero Hunger), SDG 12 (Responsible Consumption), SDG 13 (Climate Action)'
-      },
-      {
-        num: '02',
-        title: 'Youth Economic Empowerment, Green Skills, Innovation & Digital Entrepreneurship',
-        desc: 'Empowering youth with skills, innovation and digital solutions to create green jobs, promote entrepreneurship and drive inclusive economic growth.',
-        color: '#E68A1E',
-        bg: '#FEF6EC',
-        icon: 'lightbulb',
-        interventions: [
-          'Market-driven TVET, green enterprise training, and youth startup mentorship',
-          'Digital literacy, freelancing, and tech-enabled micro-enterprise hubs across Ethiopia',
-          'Financial inclusion, VSLA linkages, and youth-led green job creation'
-        ],
-        targets: 'Unemployed youth (ages 15–29), young women entrepreneurs, recent graduates',
-        sdgs: 'SDG 8 (Decent Work & Economic Growth), SDG 9 (Industry, Innovation & Infrastructure)'
-      },
-      {
-        num: '03',
-        title: 'Integrated Health Resilience, Emergency Nutrition, Humanitarian Action & Safe WASH Systems',
-        desc: 'Strengthening health systems, providing emergency assistance, improving nutrition and ensuring safe WASH services for resilient and healthy communities.',
-        color: '#004A99',
-        bg: '#EFF5FC',
-        icon: 'heart-pulse',
-        subTracks: [
-          {
-            badge: 'SRHR & Youth Empowerment',
-            title: 'Sexual & Reproductive Health and Rights (SRHR) & Youth Empowerment',
-            detail: 'Adolescent & youth-friendly SRHR services, comprehensive sexuality education, family planning access, and youth leadership & agency.'
-          },
-          {
-            badge: 'MNCH & Nutrition',
-            title: 'Maternal, Newborn, and Child Health (MNCH) & Nutrition',
-            detail: 'Antenatal/postnatal care strengthening, skilled birth attendance support, IMAM/CMAM acute malnutrition management, infant and young child feeding (IYCF), and micronutrient supplementation.'
-          }
-        ],
-        interventions: [
-          'Sexual & Reproductive Health and Rights (SRHR) & Youth Empowerment: adolescent & youth-friendly health services, family planning access, and youth leadership',
-          'Maternal, Newborn, and Child Health (MNCH) & Nutrition: ANC/PNC strengthening, skilled birth attendance, IMAM/CMAM acute malnutrition management, IYCF, and micronutrient supplementation',
-          'Emergency Humanitarian Action & Safe WASH Systems: rapid emergency relief, solar-powered rural water supply rehabilitation, and community hygiene promotion'
-        ],
-        targets: 'Adolescents & youth, pregnant & lactating women, newborns & children under 5, crisis-affected populations & IDPs across Ethiopia',
-        sdgs: 'SDG 3 (Good Health & Well-being), SDG 5 (Gender Equality), SDG 6 (Clean Water & Sanitation)'
-      },
-      {
-        num: '04',
-        title: 'Inclusive Education, Skills Development, Digital Learning & Safe Learning Systems',
-        desc: 'Expanding access to quality education and skills development through digital learning and safe, inclusive learning environments for all.',
-        color: '#6A4C93',
-        bg: '#F5F2FA',
-        icon: 'book-open',
-        interventions: [
-          'Education in Emergencies (EiE) and accelerated learning for out-of-school children',
-          'Digital learning labs, teacher capacity building, and inclusive classroom upgrades',
-          'Safe school WASH and menstrual hygiene management (MHM) support'
-        ],
-        targets: 'School-aged children, adolescent girls, children with disabilities, teachers',
-        sdgs: 'SDG 4 (Quality Education), SDG 10 (Reduced Inequalities)'
-      },
-      {
-        num: '05',
-        title: 'Protection, Gender Equality, Safeguarding & Social Inclusion (GESI)',
-        desc: 'Promoting protection, gender equality and social inclusion ensuring dignity, rights and opportunities for all, leaving no one behind.',
-        color: '#0F766E',
-        bg: '#EEF8F7',
-        icon: 'shield',
-        interventions: [
-          'Community-based protection, GBV prevention, and survivor-centered referral pathways',
-          'Disability inclusion, women leadership forums, and social cohesion dialogues',
-          'Institutional PSEA training and Accountability to Affected Populations (AAP)'
-        ],
-        targets: 'Women and girls, persons with disabilities, marginalized and vulnerable groups',
-        sdgs: 'SDG 5 (Gender Equality), SDG 10 (Reduced Inequalities), SDG 16 (Peace, Justice & Strong Institutions)'
-      }
-    ];
+  /* Documents. Upload a PDF next to this file and put its name in `file`:
+     the button then opens the PDF. */
+  const DOCS = {
+    certificate:  { icon: 'award', title: 'ACSO Registration Profile (No. 8259)', area: 'Governance & Legal', file: '', summary: 'Legal registration with the Authority for Civil Society Organizations (ACSO), Registry No. 8259, effective 30 November 2026.' },
+    capability:   { icon: 'building-2', title: 'Organizational Capability Statement', area: 'Governance & Legal', file: '', summary: 'Institutional overview for UN agencies, INGOs, and bilateral donors detailing HIDHO governance, national operations, financial controls, and multi-sectoral readiness.' },
+    safeguarding: { icon: 'shield-check', title: 'Safeguarding & PSEA Policy Framework', area: 'Safeguarding & PSEA', file: '', summary: 'Zero-tolerance policy on Protection from Sexual Exploitation and Abuse (PSEA), child safeguarding, and confidential community feedback (AAP) mechanisms.' },
+    strategy:     { icon: 'compass', title: '2026–2030 Integrated Strategic Plan', area: 'Strategic Plans', file: '', summary: 'Five-year roadmap operationalizing HORAA’s five integrated strategic pillars across Ethiopia, aligned with national development plans and the SDGs.' }
+  };
 
-    function renderPillars() {
-      const grid = document.getElementById('pillars-grid');
-      if (!grid) return;
-      grid.innerHTML = pillarsData.map((p, idx) => `
-        <article
-          onclick="openPillarModal(${idx})"
-          class="pillar-card cursor-pointer rounded-2xl p-5 border border-slate-200/80 shadow-sm flex flex-col justify-between relative overflow-hidden"
-          style="background-color: ${p.bg};"
-          tabindex="0"
-          role="button"
-          aria-label="View details for Pillar ${p.num}: ${p.title}"
-          onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openPillarModal(${idx});}"
-        >
-          <div>
-            <div class="flex items-center justify-between mb-4">
-              <span class="px-2.5 py-1 rounded-lg text-white text-xs font-extrabold shadow-sm" style="background-color: ${p.color};">
-                ${p.num}
-              </span>
-              <div class="w-11 h-11 rounded-full flex items-center justify-center text-white shadow-sm" style="background-color: ${p.color};">
-                <i data-lucide="${p.icon}" class="w-5 h-5"></i>
-              </div>
-            </div>
+  /* Portraits: keep the image files next to this page. Initials show if one is missing. */
+  const TEAM = {
+    board: [
+      { name: 'Ziyad Abdela', role: 'Board Director', photos: ['Ziyad Abdela (Board Director_2.jpg', 'Ziyad Abdela (Board Director.jpg'] },
+      { name: 'Tehir Abdushekur', role: 'Board Vice Chairperson', photos: ['Tehir Abdushekur_2.jpg', 'Tehir Abdushekur.jpg'] },
+      { name: 'Tamiru Abdisa', role: 'Board Member', photos: ['Tamiru Abdisa Board Member_2.jpg', 'Tamiru Abdisa Board Member.jpg'] },
+      { name: 'Ahmednur Hussein', role: 'Board Member', photos: ['Ahmednur Hussein Board Member_2.jpg', 'Ahmednur Hussein Board Member.jpg'] },
+      { name: 'Mukter Jemal', role: 'Board Member', photos: ['Mukter Jemal Board Member_2.jpg', 'Mukter Jemal Board Member.jpg'] }
+    ],
+    exec: [
+      { name: 'Shemsudin Hussein', role: 'Executive Director', photos: ['Shemsudin Hussein Executive Directo_2.jpg', 'Shemsudin Hussein Executive Directo.jpg'] },
+      { name: 'Hawi Adem', role: 'Finance Director', photos: ['Hawi Adem Finance Directo_2.jpg', 'Hawi Adem Finance Directo.jpg'] },
+      { name: 'Nabiyu', role: 'Accountant', photos: ['Nabiyu Accountant_2.jpg', 'Nabiyu Accountant.jpg'] },
+      { name: 'Achu', role: 'Internal Auditor', photos: ['Achu Internal Auditor_2.jpg', 'Achu Internal Auditor.jpg'] },
+      { name: 'Betilihem Sisay', role: 'Secretary', photos: ['Betilihem Sisay Secretary_2.jpg', 'Betilihem Sisay Secretary.jpg'] }
+    ]
+  };
 
-            <h3 class="text-base font-extrabold leading-snug mb-3" style="color: ${p.color};">
-              ${p.title}
-            </h3>
+  /* =====================================================================
+     2. HELPERS
+     ===================================================================== */
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const icons = () => { if (window.lucide) window.lucide.createIcons(); };
+  const list = items => `<ul class="mt-2 space-y-2">${items.map(i => `<li class="flex gap-3 leading-relaxed"><span class="mt-2.5 w-1.5 h-1.5 rounded-full bg-flame shrink-0"></span><span>${esc(i)}</span></li>`).join('')}</ul>`;
+  const block = (title, html) => `<div><h3 class="font-bold">${esc(title)}</h3>${html}</div>`;
+  const para = t => `<p class="mt-1.5 text-muted leading-relaxed">${esc(t)}</p>`;
 
-            <div class="h-0.5 w-12 rounded-full mb-3 opacity-60" style="background-color: ${p.color};"></div>
+  /* =====================================================================
+     3. THEME
+     ===================================================================== */
+  function labelThemeButton() {
+    const dark = document.documentElement.classList.contains('dark');
+    $('#theme-btn').setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+  }
 
-            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
-              ${p.desc}
-            </p>
+  /* =====================================================================
+     4. DIALOGS (native <dialog>: focus trap, Escape and focus return built in)
+     ===================================================================== */
+  const modal = $('#modal'), drawer = $('#drawer');
+  function openModal(title, sub, body) {
+    $('#modal-title').textContent = title;
+    $('#modal-sub').textContent = sub || '';
+    $('#modal-sub').hidden = !sub;
+    $('#modal-body').innerHTML = body;
+    if (!modal.open) modal.showModal();
+    $('#modal-body').scrollTop = 0;
+    document.body.classList.add('locked');
+    icons();
+  }
+  [modal, drawer].forEach(d => {
+    d.addEventListener('click', e => { if (e.target === d || e.target.closest('[data-close]')) d.close(); });
+    d.addEventListener('close', () => { if (!modal.open && !drawer.open) document.body.classList.remove('locked'); });
+  });
 
-            ${p.subTracks ? `
-              <div class="mt-3 pt-3 border-t border-slate-900/10 space-y-1.5">
-                <p class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Key Focus Sub-Tracks</p>
-                ${p.subTracks.map(st => `
-                  <div class="flex items-start gap-1.5 text-[11px] font-semibold leading-snug px-2.5 py-1.5 rounded-lg bg-white/90 border border-blue-200/80 shadow-sm" style="color: ${p.color};">
-                    <i data-lucide="check-circle-2" class="w-3.5 h-3.5 shrink-0 mt-0.5"></i>
-                    <span>${st.title}</span>
-                  </div>
-                `).join('')}
-              </div>
-            ` : ''}
-          </div>
-
-          <div class="mt-5 pt-3 border-t border-slate-900/10 flex items-center justify-between text-xs font-bold" style="color: ${p.color};">
-            <span>View Interventions</span>
-            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
-          </div>
-        </article>
-      `).join('');
-      refreshIcons();
-    }
-
-    function openPillarModal(index) {
-      const p = pillarsData[index];
-      if (!p) return;
-      document.getElementById('modal-pillar-header').style.backgroundColor = p.color;
-      document.getElementById('modal-pillar-num').textContent = `Strategic Pillar ${p.num}`;
-      document.getElementById('modal-pillar-title').textContent = p.title;
-      document.getElementById('modal-pillar-desc').textContent = p.desc;
-
-      const subWrapper = document.getElementById('modal-pillar-subtracks-wrapper');
-      const subContainer = document.getElementById('modal-pillar-subtracks');
-      if (p.subTracks && p.subTracks.length > 0) {
-        subContainer.innerHTML = p.subTracks.map(st => `
-          <div class="rounded-xl p-4 border border-blue-200 bg-blue-50/60 space-y-1.5">
-            <h5 class="text-sm font-bold leading-snug" style="color: ${p.color};">${st.title}</h5>
-            <p class="text-xs text-slate-700 leading-relaxed">${st.detail}</p>
-          </div>
-        `).join('');
-        subWrapper.classList.remove('hidden');
-      } else {
-        subContainer.innerHTML = '';
-        subWrapper.classList.add('hidden');
-      }
-
-      document.getElementById('modal-pillar-targets').textContent = p.targets;
-      document.getElementById('modal-pillar-sdgs').textContent = p.sdgs;
-      document.getElementById('modal-pillar-interventions').innerHTML = p.interventions
-        .map(item => `<li class="flex items-start gap-2"><span class="mt-1.5 w-1.5 h-1.5 rounded-full shrink-0" style="background-color:${p.color}"></span><span>${item}</span></li>`)
-        .join('');
-
-      document.getElementById('pillar-modal').classList.remove('hidden');
-      document.body.style.overflow = 'hidden';
-      refreshIcons();
-    }
-
-    function closePillarModal() {
-      const modal = document.getElementById('pillar-modal');
-      if (modal) modal.classList.add('hidden');
-      document.body.style.overflow = '';
-    }
-
-    // ---------- 2. DONOR HUB & TRANSPARENCY REPOSITORY ----------
-    const docsData = [
-      {
-        title: 'ACSO Registration Profile (No. 8259)',
-        category: 'governance',
-        catLabel: 'Governance & Legal',
-        year: '2026',
-        hasNonDownloadablePicture: true,
-        summary: 'Summary of HORAA Integrated Development and Humanitarian Organization (HIDHO) legal registration with the Authority for Civil Society Organizations (ACSO), Registry No. 8259, effective 30/11/2026.'
-      },
-      {
-        title: 'Organizational Capability Statement',
-        category: 'governance',
-        catLabel: 'Governance & Legal',
-        year: '2026',
-        summary: 'Institutional overview for UN agencies, INGOs, and bilateral donors detailing HIDHO governance, national operations, financial controls, and multi-sectoral readiness.'
-      },
-      {
-        title: 'Safeguarding & PSEA Policy Framework',
-        category: 'safeguarding',
-        catLabel: 'Safeguarding & PSEA',
-        year: '2026',
-        summary: 'Zero-tolerance policy on Protection from Sexual Exploitation and Abuse (PSEA), child safeguarding, and confidential community feedback (AAP) mechanisms.'
-      },
-      {
-        title: '2026–2030 Integrated Strategic Plan',
-        category: 'strategy',
-        catLabel: 'Strategic Plans',
-        year: '2026–2030',
-        summary: 'Five-year roadmap operationalizing HORAA’s five integrated strategic pillars across Ethiopia, aligned with national development plans and the SDGs.'
-      }
-    ];
-
-    function renderDocs(filter = 'all') {
-      const grid = document.getElementById('docs-grid');
-      if (!grid) return;
-      const filtered = filter === 'all' ? docsData : docsData.filter(d => d.category === filter);
-
-      grid.innerHTML = filtered.map((d) => {
-        if (d.hasNonDownloadablePicture) {
-          return `
-            <div class="bg-slate-50 rounded-2xl p-5 border-2 border-brand-blue/25 flex flex-col justify-between shadow-sm">
-              <div>
-                <div class="flex items-center justify-between gap-2 mb-3">
-                  <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-blue-100 text-brand-blue">${d.catLabel}</span>
-                  <span class="text-xs text-slate-500 font-medium">${d.year}</span>
-                </div>
-
-                <div
-                  onclick="openDocModal()"
-                  oncontextmenu="return false;"
-                  draggable="false"
-                  role="button"
-                  tabindex="0"
-                  aria-label="View non-downloadable ACSO Registration Certificate Picture"
-                  onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openDocModal();}"
-                  class="no-download-media relative mb-4 rounded-xl border border-brand-blue/30 bg-gradient-to-br from-blue-50 via-white to-amber-50/50 p-3 cursor-pointer overflow-hidden group"
-                >
-                  <div class="absolute inset-0 z-20 bg-transparent" oncontextmenu="return false;"></div>
-                  <div class="relative z-0 rounded-lg overflow-hidden bg-white border border-slate-200/80">
-                    <img
-                      src="./acso-certificate.jpg"
-                      alt="ACSO Registration Certificate No. 8259 Preview"
-                      draggable="false"
-                      oncontextmenu="return false;"
-                      onerror="handleAcsoImgError(this, 'acso-card-fallback')"
-                      class="w-full h-36 object-cover object-top pointer-events-none select-none"
-                    />
-                    <div id="acso-card-fallback" class="hidden border border-dashed border-brand-blue/40 rounded-lg p-3 text-center bg-white/85 space-y-1.5">
-                      <div class="w-8 h-8 rounded-full bg-brand-blue text-white flex items-center justify-center mx-auto">
-                        <i data-lucide="award" class="w-4 h-4"></i>
-                      </div>
-                      <p class="text-[9px] font-bold uppercase tracking-wider text-brand-orange">ACSO • Federal Republic of Ethiopia</p>
-                      <p class="text-xs font-extrabold text-brand-navy">Registry No. 8259</p>
-                      <p class="text-[10px] font-semibold text-slate-500">Effective: 30/11/2026</p>
-                    </div>
-                  </div>
-                  <div class="mt-2 flex items-center justify-between text-[10px] font-bold text-brand-blue">
-                    <span class="inline-flex items-center gap-1"><i data-lucide="lock" class="w-3 h-3 text-amber-600"></i> View Only</span>
-                    <span class="group-hover:underline">Enlarge Picture</span>
-                  </div>
-                </div>
-
-                <h3 class="font-bold text-brand-navy text-base leading-snug mb-2">${d.title}</h3>
-                <p class="text-xs text-slate-600 leading-relaxed">${d.summary}</p>
-              </div>
-              <div class="mt-4 pt-3 border-t border-slate-200 flex items-center justify-between">
-                <span class="text-[11px] font-semibold text-amber-700 inline-flex items-center gap-1">
-                  <i data-lucide="shield-alert" class="w-3.5 h-3.5"></i> Non-Downloadable
-                </span>
-                <button type="button" onclick="openDocModal()" class="text-xs font-bold text-brand-blue hover:text-brand-orange flex items-center gap-1 transition">
-                  <span>View Picture</span>
-                  <i data-lucide="eye" class="w-3.5 h-3.5"></i>
-                </button>
-              </div>
-            </div>
-          `;
-        }
-
-        return `
-          <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200 flex flex-col justify-between hover:border-brand-blue/50 transition">
-            <div>
-              <div class="flex items-center justify-between gap-2 mb-3">
-                <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-blue-100 text-brand-blue">${d.catLabel}</span>
-                <span class="text-xs text-slate-500 font-medium">${d.year}</span>
-              </div>
-              <div class="w-10 h-10 rounded-xl bg-white border border-slate-200 text-brand-navy flex items-center justify-center mb-3">
-                <i data-lucide="shield-check" class="w-5 h-5"></i>
-              </div>
-              <h3 class="font-bold text-brand-navy text-base leading-snug mb-2">${d.title}</h3>
-              <p class="text-xs text-slate-600 leading-relaxed">${d.summary}</p>
-            </div>
-            <div class="mt-5 pt-3 border-t border-slate-200 flex items-center justify-between">
-              <span class="text-xs font-semibold text-emerald-700 inline-flex items-center gap-1">
-                <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i> Active Policy
-              </span>
-              <span class="text-xs text-slate-500 font-medium">${d.year}</span>
-            </div>
-          </div>
-        `;
-      }).join('');
-      refreshIcons();
-    }
-
-    function filterDocs(category) {
-      document.querySelectorAll('.doc-filter-btn').forEach(btn => {
-        const isActive = btn.dataset.filter === category;
-        btn.className = isActive
-          ? 'doc-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-brand-blue text-white transition'
-          : 'doc-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition';
-      });
-      renderDocs(category);
-    }
-
-    function openDocModal() {
-      const modal = document.getElementById('doc-modal');
-      if (modal) modal.classList.remove('hidden');
-      document.body.style.overflow = 'hidden';
-      refreshIcons();
-    }
-
-    function closeDocModal() {
-      const modal = document.getElementById('doc-modal');
-      if (modal) modal.classList.add('hidden');
-      document.body.style.overflow = '';
-    }
-
-    // ---------- 3. WHO WE ARE TABS & GOVERNANCE -> OUR TEAM FILE ----------
-    const teamBoardData = [
-      {
-        id: 'ziyad',
-        name: 'Ziyad Abdela',
-        role: 'Board Director',
-        category: 'Governance Leadership',
-        photo: './Ziyad Abdela (Board Director_2.jpg',
-        altPhoto: './Ziyad Abdela (Board Director.jpg'
-      },
-      {
-        id: 'tehir',
-        name: 'Tehir Abdushekur',
-        role: 'Board Vice Chairperson',
-        category: 'Governance Leadership',
-        photo: './Tehir Abdushekur_2.jpg',
-        altPhoto: './Tehir Abdushekur.jpg'
-      },
-      {
-        id: 'tamiru',
-        name: 'Tamiru Abdisa',
-        role: 'Board Member',
-        category: 'Board of Directors',
-        photo: './Tamiru Abdisa Board Member_2.jpg',
-        altPhoto: './Tamiru Abdisa Board Member.jpg'
-      },
-      {
-        id: 'ahmednur',
-        name: 'Ahmednur Hussein',
-        role: 'Board Member',
-        category: 'Board of Directors',
-        photo: './Ahmednur Hussein Board Member_2.jpg',
-        altPhoto: './Ahmednur Hussein Board Member.jpg'
-      },
-      {
-        id: 'mukter',
-        name: 'Mukter Jemal',
-        role: 'Board Member',
-        category: 'Board of Directors',
-        photo: './Mukter Jemal Board Member_2.jpg',
-        altPhoto: './Mukter Jemal Board Member.jpg'
-      }
-    ];
-
-    const teamExecData = [
-      {
-        id: 'shemsudin',
-        name: 'Shemsudin Hussein',
-        role: 'Executive Director',
-        category: 'Executive Office',
-        photo: './Shemsudin Hussein Executive Directo_2.jpg',
-        altPhoto: './Shemsudin Hussein Executive Directo.jpg'
-      },
-      {
-        id: 'hawi',
-        name: 'Hawi Adem',
-        role: 'Finance Director',
-        category: 'Finance & Compliance',
-        photo: './Hawi Adem Finance Directo_2.jpg',
-        altPhoto: './Hawi Adem Finance Directo.jpg'
-      },
-      {
-        id: 'nabiyu',
-        name: 'Nabiyu',
-        role: 'Accountant',
-        category: 'Financial Operations',
-        photo: './Nabiyu Accountant_2.jpg',
-        altPhoto: './Nabiyu Accountant.jpg'
-      },
-      {
-        id: 'achu',
-        name: 'Achu',
-        role: 'Internal Auditor',
-        category: 'Audit & Risk',
-        photo: './Achu Internal Auditor_2.jpg',
-        altPhoto: './Achu Internal Auditor.jpg'
-      },
-      {
-        id: 'betilihem',
-        name: 'Betilihem Sisay',
-        role: 'Secretary',
-        category: 'Administration',
-        photo: './Betilihem Sisay Secretary_2.jpg',
-        altPhoto: './Betilihem Sisay Secretary.jpg'
-      }
-    ];
-
-    let teamRendered = false;
-
-    function getInitials(name) {
-      return name
-        .split(' ')
-        .filter(Boolean)
-        .slice(0, 2)
-        .map(part => part[0].toUpperCase())
-        .join('');
-    }
-
-    function handleTeamImgError(imgEl, altPhoto, fallbackId) {
-      if (!imgEl.dataset.triedAlt && altPhoto) {
-        imgEl.dataset.triedAlt = '1';
-        imgEl.src = altPhoto;
-      } else {
-        imgEl.onerror = null;
-        imgEl.classList.add('hidden');
-        const fallbackEl = document.getElementById(fallbackId);
-        if (fallbackEl) fallbackEl.classList.remove('hidden');
-      }
-    }
-
-    function buildTeamCard(member, isBoard) {
-      const topBarClass = isBoard ? 'from-brand-blue to-brand-navy' : 'from-brand-orange to-amber-500';
-      const badgeClass = isBoard ? 'bg-blue-50 text-brand-blue border-blue-200/80' : 'bg-orange-50 text-brand-orange border-orange-200/80';
-      const avatarBgClass = isBoard
-        ? 'from-brand-blue to-brand-navy text-white ring-blue-100'
-        : 'from-brand-orange to-amber-500 text-white ring-orange-100';
-      const initials = getInitials(member.name);
-      const fallbackId = `team-fallback-${member.id}`;
-
-      return `
-        <article
-          onclick="openTeamModal('${member.id}', ${isBoard})"
-          onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openTeamModal('${member.id}', ${isBoard});}"
-          tabindex="0"
-          role="button"
-          aria-label="View profile for ${member.name}, ${member.role}"
-          class="team-card cursor-pointer group bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden flex flex-col"
-        >
-          <div class="h-1.5 w-full bg-gradient-to-r ${topBarClass}"></div>
-
-          <div class="relative aspect-[4/4.3] w-full bg-slate-100 overflow-hidden no-download-media flex items-center justify-center" oncontextmenu="return false;">
-            <img
-              id="team-img-${member.id}"
-              src="${member.photo}"
-              alt="${member.name} — ${member.role}"
-              loading="lazy"
-              draggable="false"
-              oncontextmenu="return false;"
-              onerror="handleTeamImgError(this, '${member.altPhoto}', '${fallbackId}')"
-              class="team-photo w-full h-full object-cover object-top"
-            />
-            <div id="${fallbackId}" class="hidden w-full h-full flex flex-col items-center justify-center bg-gradient-to-b from-slate-50 to-slate-100 p-4">
-              <div class="w-16 h-16 rounded-2xl bg-gradient-to-br ${avatarBgClass} ring-4 flex items-center justify-center text-lg font-extrabold tracking-wide shadow-sm">
-                ${initials}
-              </div>
-              <span class="mt-3 px-2.5 py-0.5 rounded-full bg-white border border-slate-200 text-[10px] font-bold uppercase tracking-wider text-slate-600">
-                ${member.category}
-              </span>
-            </div>
-          </div>
-
-          <div class="p-4 text-center flex-1 flex flex-col justify-between bg-white">
-            <div>
-              <h5 class="text-sm sm:text-base font-extrabold text-brand-navy leading-snug group-hover:text-brand-blue transition">
-                ${member.name}
-              </h5>
-              <div class="mt-2">
-                <span class="inline-block px-3 py-1 rounded-full text-[11px] font-bold border ${badgeClass}">
-                  ${member.role}
-                </span>
-              </div>
-            </div>
-          </div>
-        </article>
-      `;
-    }
-
-    function renderTeam() {
-      if (teamRendered) return;
-      const boardGrid = document.getElementById('team-board-grid');
-      const execGrid = document.getElementById('team-exec-grid');
-      if (boardGrid) {
-        boardGrid.innerHTML = teamBoardData.map(m => buildTeamCard(m, true)).join('');
-      }
-      if (execGrid) {
-        execGrid.innerHTML = teamExecData.map(m => buildTeamCard(m, false)).join('');
-      }
-      teamRendered = true;
-    }
-
-    function toggleGovernanceTeamFile() {
-      const viewer = document.getElementById('governance-team-viewer');
-      const btn = document.getElementById('toggle-team-file-btn');
-      const label = document.getElementById('toggle-team-file-label');
-      if (!viewer || !btn || !label) return;
-
-      const isCurrentlyHidden = viewer.classList.contains('hidden');
-      if (isCurrentlyHidden) {
-        renderTeam();
-        viewer.classList.remove('hidden');
-        btn.setAttribute('aria-expanded', 'true');
-        label.textContent = 'Close Our Team File';
-        refreshIcons();
-        viewer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-      } else {
-        viewer.classList.add('hidden');
-        btn.setAttribute('aria-expanded', 'false');
-        label.textContent = 'Open Our Team File (View Photos)';
-      }
-    }
-
-    function closeGovernanceTeamFile() {
-      const viewer = document.getElementById('governance-team-viewer');
-      const btn = document.getElementById('toggle-team-file-btn');
-      const label = document.getElementById('toggle-team-file-label');
-      if (viewer) viewer.classList.add('hidden');
-      if (btn) btn.setAttribute('aria-expanded', 'false');
-      if (label) label.textContent = 'Open Our Team File (View Photos)';
-    }
-
-    function openTeamModal(memberId, isBoard) {
-      const list = isBoard ? teamBoardData : teamExecData;
-      const member = list.find(m => m.id === memberId);
-      if (!member) return;
-
-      const modal = document.getElementById('team-modal');
-      const img = document.getElementById('team-modal-img');
-      const fallback = document.getElementById('team-modal-fallback');
-      const bar = document.getElementById('team-modal-bar');
-
-      bar.className = isBoard
-        ? 'h-2 w-full bg-gradient-to-r from-brand-blue to-brand-navy'
-        : 'h-2 w-full bg-gradient-to-r from-brand-orange to-amber-500';
-
-      document.getElementById('team-modal-category').textContent = member.category;
-      document.getElementById('team-modal-name').textContent = member.name;
-      document.getElementById('team-modal-role').textContent = member.role;
-      document.getElementById('team-modal-initials').textContent = getInitials(member.name);
-
-      delete img.dataset.triedAlt;
-      img.classList.remove('hidden');
-      fallback.classList.add('hidden');
-      img.alt = `${member.name} — ${member.role}`;
-      img.onerror = function() {
-        handleTeamImgError(img, member.altPhoto, 'team-modal-fallback');
-      };
-      img.src = member.photo;
-
-      modal.classList.remove('hidden');
-      document.body.style.overflow = 'hidden';
-      refreshIcons();
-    }
-
-    function closeTeamModal() {
-      const modal = document.getElementById('team-modal');
-      if (modal) modal.classList.add('hidden');
-      document.body.style.overflow = '';
-    }
-
-    function filterTeam(group) {
-      const boardSection = document.getElementById('team-section-board');
-      const execSection = document.getElementById('team-section-exec');
-      if (boardSection) boardSection.classList.toggle('hidden', group === 'exec');
-      if (execSection) execSection.classList.toggle('hidden', group === 'board');
-
-      document.querySelectorAll('.team-filter-btn').forEach(btn => {
-        const isActive = btn.dataset.teamFilter === group;
-        btn.className = isActive
-          ? 'team-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-brand-blue text-white shadow-sm transition'
-          : 'team-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition';
-      });
-    }
-
-    function switchWhoTab(tabId) {
-      document.querySelectorAll('.who-panel').forEach(panel => panel.classList.add('hidden'));
-      const activePanel = document.getElementById(`who-panel-${tabId}`);
-      if (activePanel) activePanel.classList.remove('hidden');
-
-      if (tabId !== 'governance') {
-        closeGovernanceTeamFile();
-      }
-
-      document.querySelectorAll('.who-tab-btn').forEach(btn => {
-        btn.setAttribute('aria-selected', 'false');
-        btn.className = 'who-tab-btn px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-50 hover:text-brand-blue transition flex items-center gap-2';
-      });
-      const activeBtn = document.getElementById(`who-tab-${tabId}`);
-      if (activeBtn) {
-        activeBtn.setAttribute('aria-selected', 'true');
-        activeBtn.className = 'who-tab-btn px-4 py-2.5 rounded-xl text-sm font-semibold bg-brand-blue text-white shadow-sm transition flex items-center gap-2';
-      }
-      refreshIcons();
-    }
-
-    // ---------- 4. CONTACT FORM & MOBILE MENU ----------
-    function preselectInquiry(type) {
-      const select = document.getElementById('contact-type');
-      if (select) {
-        select.value = type;
-      }
-    }
-
-    function resetContactForm() {
-      const form = document.getElementById('contact-form');
-      const success = document.getElementById('form-success');
-      if (form) {
-        form.reset();
-        form.classList.remove('hidden');
-      }
-      if (success) success.classList.add('hidden');
-    }
-
-    document.addEventListener('DOMContentLoaded', function() {
-      renderPillars();
-      renderDocs('all');
-      refreshIcons();
-
-      // Mobile menu toggle
-      const menuBtn = document.getElementById('mobile-menu-btn');
-      const mobileMenu = document.getElementById('mobile-menu');
-      if (menuBtn && mobileMenu) {
-        menuBtn.addEventListener('click', function() {
-          const isHidden = mobileMenu.classList.toggle('hidden');
-          menuBtn.setAttribute('aria-expanded', String(!isHidden));
-        });
-
-        mobileMenu.querySelectorAll('.mobile-nav-link').forEach(link => {
-          link.addEventListener('click', function() {
-            mobileMenu.classList.add('hidden');
-            menuBtn.setAttribute('aria-expanded', 'false');
-          });
-        });
-      }
-
-      // Contact form submission
-      const contactForm = document.getElementById('contact-form');
-      if (contactForm) {
-        contactForm.addEventListener('submit', function(e) {
-          e.preventDefault();
-          const name = document.getElementById('contact-name').value.trim();
-          const type = document.getElementById('contact-type').value;
-          const successBox = document.getElementById('form-success');
-          const details = document.getElementById('form-success-details');
-
-          if (details) {
-            details.textContent = `Thank you, ${name}. Your ${type} message has been recorded for HORAA (HIDHO) at info.horaaidho@proton.me. Our team will respond shortly.`;
-          }
-          contactForm.classList.add('hidden');
-          if (successBox) successBox.classList.remove('hidden');
-          refreshIcons();
-        });
-      }
-
-      // Close modals on backdrop click
-      ['pillar-modal', 'doc-modal', 'team-modal'].forEach(id => {
-        const modal = document.getElementById(id);
-        if (modal) {
-          modal.addEventListener('click', function(e) {
-            if (e.target === modal) {
-              if (id === 'pillar-modal') closePillarModal();
-              if (id === 'doc-modal') closeDocModal();
-              if (id === 'team-modal') closeTeamModal();
-            }
-          });
-        }
-      });
-
-      // Close modals on Escape key
-      document.addEventListener('keydown', function(e) {
-        if (e.key === 'Escape') {
-          closePillarModal();
-          closeDocModal();
-          closeTeamModal();
-        }
-      });
+  /* =====================================================================
+     5. RENDER CONTENT
+     ===================================================================== */
+  function renderPillars() {
+    $('#pillar-explorer').innerHTML = PILLARS.map((p, i) => `
+      <button type="button" class="p-btn" style="--pc:${p.color}" id="p-btn-${i}" data-pillar="${i}" aria-expanded="${i === 0}" aria-controls="p-panel-${i}">
+        <span class="ico"><i data-lucide="${p.icon}" class="w-6 h-6"></i></span>
+        <span class="font-display font-bold leading-snug">${esc(p.title)}</span>
+      </button>
+      <div class="p-panel" style="--pc:${p.color}" id="p-panel-${i}" role="region" aria-labelledby="p-btn-${i}" ${i ? 'hidden' : ''}>
+        <div class="p-head ripple-bg p-6 sm:p-10">
+          <p class="text-sm font-semibold">Strategic Pillar ${i + 1}</p>
+          <h3 class="hidden lg:block mt-3 text-2xl sm:text-3xl font-extrabold leading-tight">${esc(p.title)}</h3>
+          <p class="mt-4 leading-relaxed">${esc(p.desc)}</p>
+        </div>
+        <div class="p-6 sm:p-10 space-y-7">
+          <div><h4 class="font-bold text-lg">Flagship interventions</h4>${p.tracks
+            ? `<dl class="mt-3 space-y-5">${p.tracks.map(([t, d]) => `<div class="border-l-4 pl-4" style="border-color:${p.color}"><dt class="font-semibold leading-snug">${esc(t)}</dt><dd class="mt-1 text-muted leading-relaxed">${esc(d)}</dd></div>`).join('')}</dl>`
+            : `<ul class="mt-3 space-y-3">${p.work.map(w => `<li class="border-l-4 pl-4 leading-relaxed" style="border-color:${p.color}">${esc(w)}</li>`).join('')}</ul>`}</div>
+          <div><h4 class="font-bold text-lg">Target groups</h4><p class="mt-2 text-muted leading-relaxed">${esc(p.groups)}</p></div>
+          <div><h4 class="font-bold text-lg">SDG alignment</h4><div class="mt-3 flex flex-wrap gap-2">${p.sdgs.map(s => `<span class="tag">${esc(s)}</span>`).join('')}</div></div>
+          <a href="#contact" data-inquiry="partnership" data-about="${esc(p.title)}" class="btn w-full sm:w-auto">Partner on this pillar</a>
+        </div>
+      </div>`).join('');
+  }
+  function openPillar(i, btn) {
+    const wide = window.matchMedia('(min-width: 1024px)').matches;
+    const closing = !wide && btn.getAttribute('aria-expanded') === 'true';
+    $$('.p-btn').forEach((b, n) => {
+      const on = n === i && !closing;
+      b.setAttribute('aria-expanded', String(on));
+      const panel = $('#p-panel-' + n), was = panel.hidden;
+      panel.hidden = !on;
+      if (on && was && !calm && panel.animate) panel.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 280, easing: 'ease-out' });
     });
+    if (!wide && !closing) btn.scrollIntoView({ block: 'nearest' });
+    if (!wide && !closing && btn.getBoundingClientRect().top < 90) window.scrollBy({ top: btn.getBoundingClientRect().top - 96 });
+  }
+  /* A phone user may close every pillar, then turn to a wide screen */
+  window.matchMedia('(min-width: 1024px)').addEventListener('change', e => { if (e.matches && !$('.p-btn[aria-expanded="true"]')) openPillar(0, $('#p-btn-0')); });
+
+  function renderDocs() {
+    $('#doc-list').innerHTML = Object.entries(DOCS).map(([id, d]) => `
+      <li class="py-7 border-b border-line grid sm:grid-cols-[auto_1fr_auto] gap-4 sm:gap-6 sm:items-center">
+        <span class="w-14 h-14 grid place-items-center rounded-2xl bg-tint text-accent"><i data-lucide="${d.icon}" class="w-7 h-7"></i></span>
+        <div><h3 class="text-xl font-bold leading-snug">${esc(d.title)}</h3><p class="mt-1 text-sm font-semibold text-warm">${esc(d.area)}</p><p class="mt-2 text-muted leading-relaxed">${esc(d.summary)}</p></div>
+        <button type="button" class="btn-quiet justify-self-start" data-doc="${id}" aria-label="${id === 'certificate' ? 'View' : d.file ? 'Open' : 'Request'}: ${esc(d.title)}">${id === 'certificate' ? 'View' : d.file ? 'Open' : 'Request'}</button>
+      </li>`).join('');
+  }
+  function openDoc(id) {
+    const d = DOCS[id];
+    if (id !== 'certificate') {
+      if (d.file) window.open(encodeURI(d.file), '_blank', 'noopener');
+      else goToForm('partnership', `Please send me the ${d.title}. `);
+      return;
+    }
+    openModal(d.title, 'Authority for Civil Society Organizations (ACSO)', `
+      <img src="acso-certificate.jpg" alt="ACSO Registration Certificate No. 8259 for HORAA (HIDHO)" draggable="false" class="protect w-full rounded-xl border border-line" data-fallbacks="acso-certificate.png" data-missing="cert-missing" />
+      <div id="cert-missing" hidden><dl class="divide-y divide-line">
+        <div class="py-3"><dt class="text-sm text-muted">Organization</dt><dd class="font-semibold text-lg">HORAA Integrated Development and Humanitarian Organization (HIDHO)</dd></div>
+        <div class="py-3"><dt class="text-sm text-muted">Registry number</dt><dd class="font-semibold text-lg">8259</dd></div>
+        <div class="py-3"><dt class="text-sm text-muted">Effective date</dt><dd class="font-semibold text-lg">30 November 2026</dd></div></dl>
+        <a href="#contact" data-inquiry="partnership" data-about="ACSO registration certificate" class="btn mt-5">Request a copy of the certificate</a></div>`);
+    watchImages($('#modal-body'));
+  }
+
+  /* Try each image name in turn, then show the fallback element */
+  function watchImages(root) {
+    $$('img[data-missing]', root).forEach(img => {
+      const next = () => {
+        const rest = (img.dataset.fallbacks || '').split('|').filter(Boolean);
+        if (rest.length) { img.dataset.fallbacks = rest.slice(1).join('|'); img.src = encodeURI(rest[0]); }
+        else { img.hidden = true; const f = document.getElementById(img.dataset.missing); if (f) f.hidden = false; }
+      };
+      img.addEventListener('error', next);
+      if (img.complete && img.naturalWidth === 0 && img.getAttribute('loading') !== 'lazy') next();
+    });
+  }
+  const photo = (m, id, group, big) => `
+    <span class="block ${big ? 'aspect-[4/4.2] rounded-2xl' : 'aspect-[4/4.3]'} overflow-hidden ${group === 'board' ? 'bg-brand' : 'bg-navy'} text-white ripple-bg">
+      <img src="${encodeURI(m.photos[0])}" alt="Portrait of ${esc(m.name)}" ${big ? '' : 'loading="lazy"'} draggable="false" class="protect w-full h-full object-cover object-top" data-fallbacks="${esc(m.photos.slice(1).join('|'))}" data-missing="${id}" />
+      <span id="${id}" hidden class="block w-full h-full"><span class="w-full h-full grid place-items-center font-display font-extrabold text-5xl" aria-hidden="true">${esc(m.name.split(' ').map(w => w[0]).slice(0, 2).join(''))}</span></span>
+    </span>`;
+  function renderTeam() {
+    for (const group of ['board', 'exec']) {
+      $('#team-' + group).innerHTML = TEAM[group].map((m, i) => `<li><button type="button" class="person" data-person="${group}-${i}">${photo(m, `ph-${group}-${i}`, group)}
+        <span class="block p-4"><span class="block font-display font-bold leading-snug">${esc(m.name)}</span><span class="block mt-1 text-sm text-muted">${esc(m.role)}</span></span></button></li>`).join('');
+      watchImages($('#team-' + group));
+    }
+  }
+  function openPerson(key) {
+    const [group, i] = key.split('-'), m = TEAM[group][i];
+    openModal(m.name, m.role, `<div class="max-w-sm mx-auto">${photo(m, 'person-missing', group, true)}</div>`);
+    watchImages($('#modal-body'));
+  }
+
+  /* =====================================================================
+     6. SUPPORT MODAL
+     ===================================================================== */
+  const support = { way: 'fund', amount: '1,000 ETB' };
+  const WAYS = { fund: 'Give funds', goods: 'Give goods or skills', partner: 'Partner as an organization' };
+  function openSupport() {
+    if (drawer.open) drawer.close();
+    const amounts = ['500 ETB', '1,000 ETB', '5,000 ETB', 'Another amount'];
+    openModal('Support HORAA (HIDHO)', 'No payment is taken on this page. Tell us what you have in mind and we will reply with the next step.', `
+      <form id="support-form" class="space-y-6">
+        <fieldset><legend class="font-bold mb-2">How would you like to help?</legend><div class="flex flex-wrap gap-2">${Object.entries(WAYS).map(([k, v]) => `<button type="button" class="chip" data-way="${k}" aria-pressed="${k === support.way}">${v}</button>`).join('')}</div></fieldset>
+        <fieldset id="amounts" ${support.way === 'fund' ? '' : 'hidden'}><legend class="font-bold mb-2">Amount you are considering</legend><div class="flex flex-wrap gap-2">${amounts.map(a => `<button type="button" class="chip" data-amount="${a}" aria-pressed="${a === support.amount}">${a}</button>`).join('')}</div></fieldset>
+        <div><label for="s-area" class="label">Where should it go?</label><select id="s-area" class="field"><option>Where it is needed most</option>${PILLARS.map(p => `<option>${esc(p.title)}</option>`).join('')}</select></div>
+        <button type="submit" class="btn w-full sm:w-auto">Continue to your details</button>
+        <p class="text-sm text-muted leading-relaxed">Only use bank details sent from ${CONFIG.email} or confirmed on our office phone numbers.</p>
+      </form>`);
+  }
+  function finishSupport() {
+    const area = $('#s-area').value;
+    const msg = support.way === 'fund' ? `I would like to give funds (${support.amount.toLowerCase().replace('etb', 'ETB')}). Area: ${area}. Please send me your official giving details.`
+      : support.way === 'goods' ? `I would like to give goods or skills. Area: ${area}. What I can offer: `
+      : `Our organization would like to explore a partnership. Area: ${area}. `;
+    modal.close();
+    goToForm(support.way === 'partner' ? 'partnership' : 'support', msg);
+  }
+
+  /* =====================================================================
+     7. CONTACT FORM AND NEWSLETTER
+     ===================================================================== */
+  const form = $('#contact-form'), banner = $('#form-banner');
+  const HINTS = {
+    partnership: 'Useful to include: your organization, the area or sector, and any deadline.',
+    careers: 'Useful to include: your field, languages and where you can work.',
+    feedback: 'Name and email are optional. Without them we cannot reply to you, but we will still read your message.',
+    support: 'We will reply with our official giving details.',
+    general: ''
+  };
+  const isFeedback = () => form.type.value === 'feedback';
+  const emailOk = v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+  const rules = {
+    name: v => v.trim().length >= 2 || (isFeedback() && !v.trim()) ? '' : 'Enter your full name.',
+    email: v => (isFeedback() && !v.trim()) || emailOk(v.trim()) ? '' : 'Enter an email address like name@example.org.',
+    phone: v => !v.trim() || /^\+?[\d\s()-]{9,18}$/.test(v.trim()) ? '' : 'Enter a phone number like +251 91 234 5678.',
+    message: v => v.trim().length >= 15 ? '' : 'Write at least 15 characters so we can help.',
+    consent: (v, el) => el.checked || (isFeedback() && !form.email.value.trim() && !form.phone.value.trim()) ? '' : 'Tick this box so we can reply to you.'
+  };
+  /* form.elements avoids the clash between a field called "name" and form.name */
+  const field = n => form.elements[n];
+  function check(n) {
+    const el = field(n), error = rules[n](el.value, el);
+    $('#e-' + n).textContent = error;
+    el.setAttribute('aria-invalid', String(!!error));
+    el.classList.toggle('ok', !error && !!el.value.trim() && n !== 'consent');
+    return !error;
+  }
+  const touched = new Set();
+  Object.keys(rules).forEach(n => {
+    const el = field(n);
+    el.addEventListener('blur', () => { if (el.value.trim() && n !== 'consent') { touched.add(n); check(n); } });
+    el.addEventListener(n === 'consent' ? 'change' : 'input', () => { if (touched.has(n)) check(n); });
+  });
+  field('message').addEventListener('input', e => { $('#count').textContent = e.target.value.length; });
+
+  function setType(type) {
+    field('type').value = type;
+    $('#type-hint').textContent = HINTS[type];
+    $$('.opt', form).forEach(o => o.classList.toggle('hidden', type !== 'feedback'));
+    touched.forEach(check);
+  }
+  field('type').addEventListener('change', e => setType(e.target.value));
+
+  function goToForm(type, message) {
+    showForm();
+    setType(type);
+    if (message) { field('message').value = message; $('#count').textContent = message.length; }
+    form.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
+    field('name').focus({ preventScroll: true });
+  }
+  function showForm() { form.classList.remove('hidden'); banner.classList.add('hidden'); }
+  function showBanner(title, text, extra) {
+    banner.innerHTML = `<h3 class="text-xl font-bold">${esc(title)}</h3><p class="mt-2 leading-relaxed">${esc(text)}</p><div class="mt-5 flex flex-wrap gap-3">${extra || ''}<button type="button" class="btn-quiet" data-action="new-message">Write another message</button></div>`;
+    form.classList.add('hidden');
+    banner.classList.remove('hidden');
+    banner.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'center' });
+    banner.focus({ preventScroll: true });
+  }
+  async function post(data) {
+    const res = await fetch(CONFIG.formEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) });
+    if (!res.ok) throw new Error('Status ' + res.status);
+  }
+  const mailLink = (subject, body) => `mailto:${CONFIG.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  let lastMessage = '';
+
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const bad = Object.keys(rules).filter(n => { touched.add(n); return !check(n); });
+    if (bad.length) { field(bad[0]).focus(); return; }
+    const typeName = field('type').selectedOptions[0].textContent;
+    const v = n => field(n).value.trim();
+    const anonymous = isFeedback() && !v('name') && !v('email') && !v('phone');
+    const btn = $('button[type=submit]', form);
+
+    if (CONFIG.formEndpoint) {
+      btn.disabled = true;
+      try {
+        await post({ type: typeName, name: v('name'), organization: v('organization'), email: v('email'), phone: v('phone'), message: v('message') });
+        showBanner('Message sent', anonymous ? 'We have received your message. You did not leave contact details, so we will not be able to reply.' : `Thank you${v('name') ? ', ' + v('name') : ''}. We have received your message and will reply using the details you gave.`);
+        form.reset(); finishReset();
+      } catch (err) {
+        $('#e-message').textContent = `The message was not sent. Check your connection and try again, or email ${CONFIG.email}.`;
+      }
+      btn.disabled = false;
+      return;
+    }
+    const body = [['Name', v('name')], ['Organization or kebele', v('organization')], ['Email', v('email')], ['Phone', v('phone')]].filter(r => r[1]).map(r => r.join(': ')).join('\n') + '\n\n' + v('message');
+    const link = mailLink(`${typeName} (website)`, body.trim());
+    lastMessage = `To: ${CONFIG.email}\nSubject: ${typeName} (website)\n\n${body.trim()}`;
+    window.location.href = link;
+    showBanner('One more step: press send in your email app',
+      `Your message is written and addressed to ${CONFIG.email}. It reaches us once you send it from your email app.` + (isFeedback() ? ' Your email address will be visible to us. To speak to us instead, call +251 91 580 9002.' : ''),
+      `<a class="btn" href="${esc(link)}">Open email again</a><button type="button" class="btn-quiet" data-action="copy">Copy message</button>`);
+  });
+  function finishReset() {
+    touched.clear();
+    Object.keys(rules).forEach(n => { $('#e-' + n).textContent = ''; field(n).removeAttribute('aria-invalid'); field(n).classList.remove('ok'); });
+    $('#count').textContent = '0';
+    setType(field('type').value);
+  }
+
+  $('#newsletter').addEventListener('submit', async e => {
+    e.preventDefault();
+    const input = $('#n-email'), msg = $('#n-msg'), email = input.value.trim();
+    const ok = emailOk(email);
+    input.setAttribute('aria-invalid', String(!ok));
+    if (!ok) { msg.textContent = 'Enter an email address like name@example.org.'; input.focus(); return; }
+    if (CONFIG.formEndpoint) {
+      try { await post({ type: 'Newsletter', email }); msg.textContent = `${email} is on the list.`; input.value = ''; }
+      catch (err) { msg.textContent = 'That did not go through. Please try again.'; }
+      return;
+    }
+    window.location.href = mailLink('Newsletter signup', `Please add ${email} to the newsletter.`);
+    msg.textContent = 'Press send in your email app to finish signing up.';
+  });
+  $('#n-email').addEventListener('input', e => { if (e.target.getAttribute('aria-invalid') === 'true' && emailOk(e.target.value.trim())) { e.target.setAttribute('aria-invalid', 'false'); $('#n-msg').textContent = ''; } });
+
+  /* =====================================================================
+     8. TABS, CLICKS AND SCROLL
+     ===================================================================== */
+  const tabs = $$('#who-tabs [role=tab]');
+  function selectTab(tab, focus) {
+    tabs.forEach(x => {
+      const on = x === tab;
+      x.setAttribute('aria-selected', String(on));
+      x.tabIndex = on ? 0 : -1;
+      const panel = document.getElementById(x.getAttribute('aria-controls'));
+      panel.hidden = !on;
+      if (on && !calm && panel.animate) panel.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 250 });
+    });
+    if (focus) tab.focus();
+  }
+  tabs.forEach((tab, i) => {
+    tab.addEventListener('click', () => selectTab(tab));
+    tab.addEventListener('keydown', e => {
+      const to = { ArrowRight: i + 1, ArrowDown: i + 1, ArrowLeft: i - 1, ArrowUp: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+      if (to === undefined) return;
+      e.preventDefault();
+      selectTab(tabs[(to + tabs.length) % tabs.length], true);
+    });
+  });
+
+  document.addEventListener('click', e => {
+    const hit = s => e.target.closest(s);
+    let el;
+    if ((el = hit('[data-pillar]'))) return openPillar(Number(el.dataset.pillar), el);
+    if ((el = hit('[data-person]'))) return openPerson(el.dataset.person);
+    if ((el = hit('[data-doc]'))) return openDoc(el.dataset.doc);
+    if ((el = hit('[data-type]'))) return goToForm(el.dataset.type);
+    if ((el = hit('[data-inquiry]'))) {
+      e.preventDefault();
+      if (modal.open) modal.close();
+      return goToForm(el.dataset.inquiry, el.dataset.about ? `I am writing about: ${el.dataset.about}. ` : '');
+    }
+    if ((el = hit('[data-way]'))) {
+      support.way = el.dataset.way;
+      $$('[data-way]').forEach(b => b.setAttribute('aria-pressed', String(b === el)));
+      $('#amounts').hidden = support.way !== 'fund';
+      return;
+    }
+    if ((el = hit('[data-amount]'))) {
+      support.amount = el.dataset.amount;
+      return $$('[data-amount]').forEach(b => b.setAttribute('aria-pressed', String(b === el)));
+    }
+    if (hit('.drawer-link')) return drawer.close();
+    if ((el = hit('[data-action]'))) {
+      if (el.dataset.action === 'support') openSupport();
+      if (el.dataset.action === 'new-message') { form.reset(); finishReset(); goToForm(field('type').value); }
+      if (el.dataset.action === 'copy') {
+        const done = () => { el.textContent = 'Copied'; };
+        const failed = () => { el.textContent = 'Copy not available'; };
+        if (navigator.clipboard) navigator.clipboard.writeText(lastMessage).then(done, failed); else failed();
+      }
+    }
+  });
+  document.addEventListener('submit', e => { if (e.target.id === 'support-form') { e.preventDefault(); finishSupport(); } });
+  $('#menu-btn').addEventListener('click', () => { drawer.showModal(); document.body.classList.add('locked'); });
+  $('#theme-btn').addEventListener('click', () => {
+    const dark = document.documentElement.classList.toggle('dark');
+    store.set('horaa-theme', dark ? 'dark' : 'light');
+    labelThemeButton();
+  });
+
+  /* Photos and the certificate are for viewing on the page */
+  document.addEventListener('contextmenu', e => { if (e.target.closest('.protect, .cert')) e.preventDefault(); });
+  const cert = $('.cert');
+  if (!calm && window.matchMedia('(hover: hover)').matches) {
+    cert.addEventListener('pointermove', e => {
+      const r = cert.getBoundingClientRect();
+      cert.style.setProperty('--ry', ((e.clientX - r.left) / r.width - .5) * 9 + 'deg');
+      cert.style.setProperty('--rx', (.5 - (e.clientY - r.top) / r.height) * 9 + 'deg');
+    });
+    cert.addEventListener('pointerleave', () => { cert.style.setProperty('--ry', '0deg'); cert.style.setProperty('--rx', '0deg'); });
+  }
+
+  function watchScroll() {
+    if (!('IntersectionObserver' in window)) { $$('.reveal').forEach(el => el.classList.add('in')); return; }
+    const once = (els, opts, fn) => {
+      const io = new IntersectionObserver(entries => entries.forEach(en => { if (en.isIntersecting) { io.unobserve(en.target); fn(en.target); } }), opts);
+      els.forEach(el => io.observe(el));
+    };
+    once($$('.reveal'), { threshold: 0.12 }, el => el.classList.add('in'));
+    const links = $$('.nav-link');
+    const spy = new IntersectionObserver(entries => entries.forEach(en => {
+      if (!en.isIntersecting) return;
+      links.forEach(a => { if (a.hash === '#' + en.target.id) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+    }), { rootMargin: '-35% 0px -60% 0px' });
+    $$('main > section[id]').forEach(s => spy.observe(s));
+  }
+
+  /* =====================================================================
+     9. START
+     ===================================================================== */
+  renderPillars(); renderDocs(); renderTeam(); watchImages($('#home'));
+  labelThemeButton(); setType('partnership');
+  $('#year').textContent = Math.max(2026, new Date().getFullYear());
+  icons();
+  watchScroll();
   </script>
 </body>
 </html>
